@@ -5,6 +5,7 @@ namespace Tests\Feature;
 use App\Models\Item;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
 
 class ItemDetailTest extends TestCase
@@ -63,6 +64,7 @@ class ItemDetailTest extends TestCase
         $response->assertStatus(200);
         $response->assertSee('Barang Milik Kamu');
         $response->assertSee('Kelola Barang Saya');
+        $response->assertSee('Hapus Barang');
     }
 
     public function test_non_owner_sees_claim_modal_and_cta_button(): void
@@ -118,5 +120,45 @@ class ItemDetailTest extends TestCase
         $response->assertSee('Pengajuan Saya');
         $response->assertSee('Barang yang Sedang Kamu Tawarkan / Jual');
         $response->assertSee('Mikroskop Mini Mahasiswa');
+    }
+
+    public function test_owner_can_delete_available_and_locked_items_with_stored_images(): void
+    {
+        Storage::fake('public');
+
+        $owner = User::factory()->create();
+        $otherUser = User::factory()->create();
+
+        Storage::disk('public')->put('items/foto-tes.jpg', 'dummy-image');
+
+        $item = Item::create([
+            'user_id' => $owner->id,
+            'title' => 'Kalkulator Siap Hapus',
+            'category' => 'Elektronik & Gadget Belajar',
+            'condition' => 'Seperti Baru',
+            'description' => 'Dipakai satu semester.',
+            'mode' => 'harga_pas',
+            'price' => 50000,
+            'contact_info' => '08123456789',
+            'status' => 'locked',
+        ]);
+
+        $item->images()->create([
+            'image_path' => 'items/foto-tes.jpg',
+            'is_primary' => true,
+        ]);
+
+        // Non-pemilik ditolak (403)
+        $this->actingAs($otherUser)
+            ->delete(route('items.destroy', $item))
+            ->assertForbidden();
+
+        // Pemilik bisa menghapus meskipun berstatus locked
+        $this->actingAs($owner)
+            ->delete(route('items.destroy', $item))
+            ->assertRedirect(route('items.my'));
+
+        $this->assertDatabaseMissing('items', ['id' => $item->id]);
+        Storage::disk('public')->assertMissing('items/foto-tes.jpg');
     }
 }

@@ -298,7 +298,7 @@ class ItemController extends Controller
             abort(403, 'Kamu tidak berhak menghapus barang milik pengguna lain.');
         }
 
-        // Hapus barang beserta relasi foto cascade
+        $item->deleteStoredImages();
         $item->delete();
 
         return redirect()->route('items.my')

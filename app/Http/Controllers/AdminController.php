@@ -6,7 +6,6 @@ namespace App\Http\Controllers;
 use App\Models\Item;
 use App\Models\User;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Storage;
 
 class AdminController extends Controller
 {
@@ -91,13 +90,7 @@ class AdminController extends Controller
         $itemTitle = $item->title;
         $ownerName = $item->user->name ?? 'Mahasiswa';
 
-        // Hapus file gambar terkait di public storage bila ada
-        foreach ($item->images as $img) {
-            if ($img->image_path && ! str_starts_with($img->image_path, 'images/placeholders/')) {
-                Storage::disk('public')->delete($img->image_path);
-            }
-        }
-
+        $item->deleteStoredImages();
         $item->delete();
 
         return redirect()->route('admin.dashboard', ['tab' => 'items'])->with('success', "Listing '{$itemTitle}' milik {$ownerName} berhasil dihapus permanen.");

@@ -325,6 +325,15 @@
                                     Kelola Barang Saya
                                 </a>
                             </div>
+
+                            <div class="grid grid-cols-2 gap-2.5 pt-1 border-t border-waris-surface-muted">
+                                <a href="{{ route('items.edit', $item) }}"
+                                   class="w-full py-2.5 px-4 bg-waris-surface hover:bg-waris-surface-hover text-waris-text-secondary hover:text-waris-primary font-bold text-xs rounded-xl transition-colors border border-waris-border flex items-center justify-center space-x-1.5">
+                                    <x-icon name="settings" class="w-3.5 h-3.5" />
+                                    <span>Edit Barang</span>
+                                </a>
+                                <x-item-delete-button :item="$item" label="Hapus Barang" :full-width="true" />
+                            </div>
                         </div>
 
                     @elseif (!$isAvailable)

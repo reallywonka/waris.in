@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
+use Illuminate\Support\Facades\Storage;
 
 class Item extends Model
 {
@@ -108,5 +109,25 @@ class Item extends Model
         }
 
         return asset('images/placeholders/default.svg');
+    }
+
+    /**
+     * Hapus file foto barang yang tersimpan di public storage.
+     */
+    public function deleteStoredImages(): void
+    {
+        $this->loadMissing('images');
+
+        foreach ($this->images as $img) {
+            $path = $img->image_path;
+            if (
+                $path
+                && ! str_starts_with($path, 'images/')
+                && ! str_starts_with($path, 'http://')
+                && ! str_starts_with($path, 'https://')
+            ) {
+                Storage::disk('public')->delete($path);
+            }
+        }
     }
 }
