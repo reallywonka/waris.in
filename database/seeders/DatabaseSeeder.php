@@ -18,21 +18,8 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // 1. Seed Users (Mahasiswa & Admin)
-        $admin = User::create([
-            'name' => 'Admin Kampus',
-            'nim' => 'ADMIN001',
-            'email' => 'admin@waris.in',
-            'password' => Hash::make('password'),
-            'role' => 'admin',
-            'status' => 'active',
-            'faculty' => 'Direktorat Kemahasiswaan',
-            'study_program' => 'Administrasi Kampus',
-            'semester' => 8,
-            'batch' => 'Pengelola',
-            'phone' => '081100001111',
-            'avatar' => 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&q=80&w=200',
-        ]);
+        // 1. Seed Users (3 Admin dari AdminSeeder + Mahasiswa)
+        $this->call(AdminSeeder::class);
 
         $andi = User::create([
             'name' => 'Andi Pratama',
