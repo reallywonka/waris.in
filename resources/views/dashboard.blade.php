@@ -140,7 +140,7 @@
             @endif
         @endauth
 
-        <!-- 2. Hero Section: Hub Komunitas Estafet Kampus -->
+        <!-- 2. Hero Section: Platform Sharing & Tukar Barang -->
         <div class="bg-waris-surface rounded-2xl p-7 sm:p-10 border border-waris-border shadow-2xs">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
                 
@@ -148,15 +148,15 @@
                 <div class="lg:col-span-7 space-y-4">
                     <span class="inline-flex items-center space-x-1.5 text-xs font-semibold text-waris-primary bg-waris-primary-soft border border-waris-primary-border px-3 py-1 rounded-full">
                         <x-icon name="recycle" class="w-3.5 h-3.5 text-waris-primary-muted" />
-                        <span>Platform Pertukaran & Hibah Kampus</span>
+                        <span>Platform Sharing &amp; Tukar Barang Kampus</span>
                     </span>
 
                     <h1 class="text-2xl sm:text-4xl font-bold text-waris-text tracking-tight leading-tight">
-                        Oper barang kuliah yang sudah beres kamu pakai.
+                        Oper barang kuliah yang sudah selesai kamu pakai.
                     </h1>
 
                     <p class="text-xs sm:text-sm text-waris-muted max-w-xl leading-relaxed">
-                        Tempat mahasiswa saling menghibahkan, barter, atau jual beli barang kuliah ramah kantong sesama rekan kampus. Tanpa perantara, langsung serah terima di kampus.
+                        Tempat mahasiswa saling berbagi gratis, barter, atau jual beli barang kuliah ramah kantong dengan teman kampus. Tanpa perantara, langsung COD di kampus.
                     </p>
 
                     <!-- Form Pencarian Interaktif -->
@@ -200,8 +200,8 @@
                             <x-icon name="gift" class="w-5 h-5 text-waris-primary" />
                         </div>
                         <div class="flex-1">
-                            <span class="text-xs font-bold text-waris-text block">Gratis (Hibah)</span>
-                            <p class="text-xs text-waris-muted mt-0.5">Hibahkan untuk rekan yang membutuhkan tanpa biaya.</p>
+                            <span class="text-xs font-bold text-waris-text block">Berbagi Gratis</span>
+                            <p class="text-xs text-waris-muted mt-0.5">Bagikan tanpa biaya untuk teman kampus yang membutuhkan.</p>
                         </div>
                         <x-icon name="arrow-right" class="w-4 h-4 text-waris-primary-muted opacity-60 group-hover:opacity-100 group-hover:translate-x-0.5 transition-all" />
                     </a>
@@ -213,7 +213,7 @@
                         </div>
                         <div class="flex-1">
                             <span class="text-xs font-bold text-waris-text block">Harga Pas Mahasiswa</span>
-                            <p class="text-xs text-waris-muted mt-0.5">Jual murah ramah kantong tanpa ribet tawar-menawar.</p>
+                            <p class="text-xs text-waris-muted mt-0.5">Jual dengan harga terjangkau tanpa tawar-menawar.</p>
                         </div>
                         <x-icon name="arrow-right" class="w-4 h-4 text-waris-accent opacity-60 group-hover:opacity-100 group-hover:translate-x-0.5 transition-all" />
                     </a>
@@ -225,7 +225,7 @@
                         </div>
                         <div class="flex-1">
                             <span class="text-xs font-bold text-waris-text block">Barter Barang</span>
-                            <p class="text-xs text-waris-muted mt-0.5">Tukar dengan buku atau alat matkul lain yang kamu perlukan.</p>
+                            <p class="text-xs text-waris-muted mt-0.5">Tukarkan dengan buku atau alat kuliah lain yang kamu perlukan.</p>
                         </div>
                         <x-icon name="arrow-right" class="w-4 h-4 text-waris-barter opacity-60 group-hover:opacity-100 group-hover:translate-x-0.5 transition-all" />
                     </a>
@@ -261,14 +261,14 @@
             </div>
         </div>
 
-        <!-- 4. Section Listing Terbaru dari Rekan Kampus -->
+        <!-- 4. Section Listing Terbaru dari Teman Kampus -->
         <div class="space-y-5">
             <div class="flex items-center justify-between">
                 <div>
                     <h2 class="text-lg sm:text-xl font-bold text-waris-text tracking-tight">
-                        Listing Terbaru dari Rekan Kampus
+                        Listing Terbaru dari Teman Kampus
                     </h2>
-                    <p class="text-xs text-waris-subtle mt-0.5">Barang-barang perkuliahan yang siap diajukan hari ini.</p>
+                    <p class="text-xs text-waris-subtle mt-0.5">Barang-barang kuliah yang siap diajukan hari ini.</p>
                 </div>
                 <a href="{{ route('items.index') }}" class="text-xs font-semibold text-waris-primary hover:text-waris-primary-hover flex items-center space-x-1">
                     <span>Buka Katalog Lengkap</span>
@@ -284,7 +284,7 @@
                     <div class="col-span-full text-center py-12 bg-waris-surface rounded-2xl border border-dashed border-waris-border-strong space-y-2">
                         <x-icon name="package" class="w-8 h-8 text-waris-faint mx-auto" />
                         <p class="text-sm font-semibold text-waris-text-secondary">Belum ada barang yang dipasang saat ini.</p>
-                        <p class="text-xs text-waris-faint">Jadilah mahasiswa pertama yang mengoper barang kuliah di sini!</p>
+                        <p class="text-xs text-waris-faint">Jadilah mahasiswa pertama yang membagikan barang kuliah di sini.</p>
                         <div class="pt-2">
                             <a href="{{ route('items.create') }}" class="inline-flex items-center space-x-1.5 px-4 py-2 bg-waris-accent hover:bg-waris-accent-hover text-white rounded-xl text-xs font-semibold shadow-xs">
                                 <x-icon name="plus" class="w-4 h-4" />
@@ -305,7 +305,7 @@
                 <div class="space-y-1">
                     <h3 class="font-bold text-base sm:text-lg">Punya perlengkapan kuliah yang tidak terpakai?</h3>
                     <p class="text-xs sm:text-sm text-waris-primary-soft/90 leading-relaxed max-w-xl">
-                        Bantu adik tingkat atau teman seangkatan yang membutuhkan. Cukup pasang foto dan tentukan apakah gratis, barter, atau harga pas!
+                        Bantu adik tingkat atau teman seangkatan yang membutuhkan. Pasang fotonya lalu pilih gratis, barter, atau harga pas.
                     </p>
                 </div>
             </div>

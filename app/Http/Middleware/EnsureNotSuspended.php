@@ -24,7 +24,7 @@ class EnsureNotSuspended
             $request->session()->regenerateToken();
 
             return redirect()->route('login')
-                ->with('error', "Akun Anda telah ditangguhkan oleh Admin Kampus. Alasan: {$reason}");
+                ->with('error', "Akun kamu ditangguhkan oleh Admin Kampus. Alasan: {$reason}");
         }
 
         return $next($request);

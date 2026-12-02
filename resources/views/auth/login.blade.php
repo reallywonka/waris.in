@@ -5,10 +5,10 @@
         <div class="md:col-span-5 bg-waris-primary-soft/80 p-6 lg:p-8 flex flex-col justify-between border-b md:border-b-0 md:border-r border-waris-border">
             <div>
                 <h2 class="mt-2 text-xl lg:text-2xl font-bold text-waris-text leading-snug">
-                    Warisan barang kuliah antar sesama mahasiswa.
+                    Sharing dan tukar barang kuliah sesama teman kampus.
                 </h2>
                 <p class="mt-2.5 text-xs text-waris-muted leading-relaxed">
-                    Dari buku ajar, alat praktikum, sampai perlengkapan kos yang sudah tidak terpakai — oper ke adik tingkat atau teman yang membutuhkan.
+                    Dari buku ajar, alat praktikum, hingga perlengkapan kos yang sudah tidak terpakai — bagikan atau tawarkan ke teman kampus yang membutuhkan.
                 </p>
 
                 <!-- Alur Singkat -->
@@ -19,7 +19,7 @@
                         </div>
                         <div>
                             <h4 class="font-semibold text-xs text-waris-text">Tawarkan dengan 3 Pilihan</h4>
-                            <p class="text-[11px] text-waris-subtle mt-0.5 leading-relaxed">Bisa dihibahkan gratis, dijual harga pas mahasiswa, atau dibarter.</p>
+                            <p class="text-[11px] text-waris-subtle mt-0.5 leading-relaxed">Bisa dibagikan gratis, dijual dengan harga pas mahasiswa, atau dibarter.</p>
                         </div>
                     </div>
 
@@ -28,8 +28,8 @@
                             <x-icon name="check-circle" class="w-4 h-4" />
                         </div>
                         <div>
-                            <h4 class="font-semibold text-xs text-waris-text">Pilih Peminat Tanpa Ribet</h4>
-                            <p class="text-[11px] text-waris-subtle mt-0.5 leading-relaxed">Setujui satu pengajuan terbaik, barang otomatis terkunci dari yang lain.</p>
+                            <h4 class="font-semibold text-xs text-waris-text">Pilih Peminat dengan Mudah</h4>
+                            <p class="text-[11px] text-waris-subtle mt-0.5 leading-relaxed">Setujui satu pengajuan yang cocok, barang otomatis terkunci untuk peminat tersebut.</p>
                         </div>
                     </div>
 
@@ -39,14 +39,14 @@
                         </div>
                         <div>
                             <h4 class="font-semibold text-xs text-waris-text">COD Langsung di Area Kampus</h4>
-                            <p class="text-[11px] text-waris-subtle mt-0.5 leading-relaxed">Kontak WhatsApp terbuka setelah disetujui agar serah terima aman.</p>
+                            <p class="text-[11px] text-waris-subtle mt-0.5 leading-relaxed">Kontak WhatsApp terbuka setelah disetujui agar koordinasi ketemuan lebih aman.</p>
                         </div>
                     </div>
                 </div>
             </div>
 
             <div class="mt-6 pt-3 border-t border-waris-primary/10 text-[11px] text-waris-subtle">
-                waris.in &mdash; Estafet Barang Kampus
+                waris.in &mdash; Platform Sharing &amp; Tukar Barang Kampus
             </div>
         </div>
 

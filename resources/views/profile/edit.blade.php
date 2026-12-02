@@ -1,7 +1,7 @@
 <x-app-layout>
     <x-slot name="header">
         <h2 class="font-semibold text-xl text-waris-text leading-tight">
-            {{ __('Profile') }}
+            Profil Saya
         </h2>
     </x-slot>
 

@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+
 use App\Models\Item;
 use App\Models\User;
 use Illuminate\Http\Request;
@@ -99,7 +100,7 @@ class AdminController extends Controller
 
         $item->delete();
 
-        return redirect()->route('admin.dashboard', ['tab' => 'items'])->with('success', "Listing '{$itemTitle}' milik {$ownerName} berhasil dihapus permanen dari platform.");
+        return redirect()->route('admin.dashboard', ['tab' => 'items'])->with('success', "Listing '{$itemTitle}' milik {$ownerName} berhasil dihapus permanen.");
     }
 
     /**
@@ -108,7 +109,7 @@ class AdminController extends Controller
     public function suspendUser(Request $request, User $user)
     {
         if ($user->isAdmin() || $user->id === auth()->id()) {
-            return back()->with('error', 'Aksi ditolak. Tidak dapat menangguhkan akun administrator.');
+            return back()->with('error', 'Aksi ditolak. Tidak dapat menangguhkan akun admin.');
         }
 
         $validated = $request->validate([

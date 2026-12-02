@@ -129,7 +129,7 @@
                     </span>
                 </div>
                 <p class="text-xs sm:text-sm text-waris-subtle mt-1">
-                    Pengawasan ketertiban listing barang perkuliahan dan manajemen penangguhan akun sivitas akademika waris.in.
+                    Pengawasan ketertiban listing barang dan pengelolaan akun mahasiswa di waris.in.
                 </p>
             </div>
 
@@ -417,7 +417,7 @@
                     <table class="w-full text-left text-xs text-waris-text-secondary">
                         <thead class="bg-waris-surface-hover text-[11px] uppercase font-bold text-waris-faint border-b border-waris-border">
                             <tr>
-                                <th class="py-3.5 px-4">Sivitas Mahasiswa</th>
+                                <th class="py-3.5 px-4">Mahasiswa</th>
                                 <th class="py-3.5 px-4">Program Studi & Semester</th>
                                 <th class="py-3.5 px-4">Aktivitas Platform</th>
                                 <th class="py-3.5 px-4">Status Akun</th>
@@ -497,7 +497,7 @@
                                                   data-confirm-button="Ya, Pulihkan Akun"
                                                   data-confirm-color="emerald"
                                                   data-confirm-icon="check-circle"
-                                                  data-confirm-note="Mahasiswa akan dapat kembali mengakses seluruh fitur pasang barang, klaim hibah, dan transaksi barter.">
+                                                  data-confirm-note="Mahasiswa akan dapat kembali mengakses seluruh fitur pasang barang, klaim gratis, dan transaksi barter.">
                                                 @csrf
                                                 <button type="submit" 
                                                         class="inline-flex items-center space-x-1 px-3 py-1.5 bg-waris-primary-soft hover:bg-waris-primary-border/40 text-waris-primary border border-waris-primary-border rounded-xl text-xs font-bold transition-all active:scale-[0.98] cursor-pointer">
@@ -585,17 +585,17 @@
                                 Hapus Paksa Listing Barang
                             </h3>
                             <p class="text-xs text-waris-subtle mt-0.5">
-                                Tindakan moderasi pelanggaran pedoman platform
+                                Moderasi pelanggaran aturan komunitas
                             </p>
                         </div>
                     </div>
 
                     <div class="p-4 bg-waris-danger-soft rounded-2xl border border-waris-danger-border text-xs text-waris-danger-text space-y-1.5">
                         <p class="font-bold">
-                            Apakah Anda yakin ingin menghapus barang <span id="deleteModalItemTitle" class="font-black underline" x-text="itemToDelete ? itemToDelete.title : ''"></span> milik <span id="deleteModalItemOwner" class="font-black underline" x-text="itemToDelete ? itemToDelete.owner : ''"></span>?
+                            Yakin ingin menghapus barang <span id="deleteModalItemTitle" class="font-black underline" x-text="itemToDelete ? itemToDelete.title : ''"></span> milik <span id="deleteModalItemOwner" class="font-black underline" x-text="itemToDelete ? itemToDelete.owner : ''"></span>?
                         </p>
                         <p class="text-[11px] leading-relaxed">
-                            Listing barang dan seluruh riwayat pengajuan terkait akan dihapus secara permanen dari basis data kampus waris.in.
+                            Listing barang beserta riwayat pengajuannya akan dihapus permanen dari waris.in.
                         </p>
                     </div>
 
@@ -687,7 +687,7 @@
                         </div>
 
                         <div class="p-3 bg-waris-accent-soft rounded-xl border border-waris-accent-border text-[11px] text-waris-accent-text leading-snug">
-                            Mahasiswa yang ditangguhkan akan otomatis dikeluarkan dari sesi login aktif dan tidak dapat memasang barang atau mengajukan klaim.
+                            Akun yang ditangguhkan otomatis keluar dari sesi login dan tidak dapat memasang barang atau mengajukan klaim.
                         </div>
 
                         <div class="pt-2 flex items-center justify-end space-x-2">
@@ -695,6 +695,8 @@
                                     onclick="window.closeSuspendModal()"
                                     @click="closeSuspendModal()" 
                                     class="px-4 py-2.5 rounded-xl border border-waris-border-strong text-xs font-bold text-waris-text-secondary hover:bg-waris-surface-muted transition-colors cursor-pointer">
+                                Batal
+                            </button>
                             <button type="submit" 
                                     class="px-5 py-2.5 rounded-xl bg-waris-danger hover:bg-waris-danger-hover text-white text-xs font-bold shadow-2xs hover:shadow-xs transition-colors cursor-pointer">
                                 Ya, Tangguhkan Akun

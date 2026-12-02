@@ -81,7 +81,7 @@ class LoginRequest extends FormRequest
             $reason = $user->suspend_reason ? " karena: {$user->suspend_reason}" : '';
 
             throw ValidationException::withMessages([
-                'email' => "Akun Anda sedang ditangguhkan{$reason}. Silakan hubungi admin kampus.",
+                'email' => "Akun kamu sedang ditangguhkan{$reason}. Silakan hubungi admin kampus.",
             ]);
         }
 
@@ -90,7 +90,7 @@ class LoginRequest extends FormRequest
             RateLimiter::hit($this->throttleKey());
 
             throw ValidationException::withMessages([
-                'password' => 'Kata sandi yang Anda masukkan salah. Silakan coba lagi.',
+                'password' => 'Kata sandi yang kamu masukkan salah. Silakan coba lagi.',
             ]);
         }
 

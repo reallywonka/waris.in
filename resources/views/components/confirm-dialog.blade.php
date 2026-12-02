@@ -1,8 +1,8 @@
 <div id="globalConfirmModal" 
      x-data="{
          isOpen: false,
-         title: 'Konfirmasi Tindakan',
-         message: 'Apakah Anda yakin ingin melanjutkan tindakan ini?',
+         title: 'Konfirmasi Aksi',
+         message: 'Yakin ingin melanjutkan tindakan ini?',
          buttonText: 'Ya, Lanjutkan',
          cancelText: 'Batal',
          color: 'rose',
@@ -11,8 +11,8 @@
          onConfirmCallback: null,
 
          open(options = {}) {
-             this.title = options.title || 'Konfirmasi Tindakan';
-             this.message = options.message || 'Apakah Anda yakin ingin melanjutkan tindakan ini?';
+             this.title = options.title || 'Konfirmasi Aksi';
+             this.message = options.message || 'Yakin ingin melanjutkan tindakan ini?';
              this.buttonText = options.buttonText || 'Ya, Lanjutkan';
              this.cancelText = options.cancelText || 'Batal';
              this.color = options.color || 'rose';
@@ -103,10 +103,10 @@
                 
                 <div class="min-w-0 flex-1">
                     <h3 class="text-base font-black text-waris-text tracking-tight" id="confirm-modal-title" x-text="title">
-                        Konfirmasi Tindakan
+                        Konfirmasi Aksi
                     </h3>
                     <p class="text-xs text-waris-subtle mt-1 leading-relaxed" x-text="message">
-                        Apakah Anda yakin ingin melanjutkan tindakan ini?
+                        Yakin ingin melanjutkan tindakan ini?
                     </p>
                 </div>
             </div>
@@ -172,7 +172,7 @@
             event.stopPropagation();
 
             var message = form.getAttribute('data-confirm');
-            var title = form.getAttribute('data-confirm-title') || 'Konfirmasi Tindakan';
+            var title = form.getAttribute('data-confirm-title') || 'Konfirmasi Aksi';
             var buttonText = form.getAttribute('data-confirm-button') || 'Ya, Lanjutkan';
             var cancelText = form.getAttribute('data-confirm-cancel') || 'Batal';
             var color = form.getAttribute('data-confirm-color') || 'rose';
@@ -223,7 +223,7 @@
                 event.stopPropagation();
 
                 var message = el.getAttribute('data-confirm');
-                var title = el.getAttribute('data-confirm-title') || 'Konfirmasi Tindakan';
+                var title = el.getAttribute('data-confirm-title') || 'Konfirmasi Aksi';
                 var buttonText = el.getAttribute('data-confirm-button') || 'Ya, Lanjutkan';
                 var cancelText = el.getAttribute('data-confirm-cancel') || 'Batal';
                 var color = el.getAttribute('data-confirm-color') || 'rose';
@@ -256,7 +256,7 @@
                 event.stopPropagation();
 
                 var message = el.getAttribute('data-confirm');
-                var title = el.getAttribute('data-confirm-title') || 'Konfirmasi Tindakan';
+                var title = el.getAttribute('data-confirm-title') || 'Konfirmasi Aksi';
                 var buttonText = el.getAttribute('data-confirm-button') || 'Ya, Lanjutkan';
                 var cancelText = el.getAttribute('data-confirm-cancel') || 'Batal';
                 var color = el.getAttribute('data-confirm-color') || 'emerald';

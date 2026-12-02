@@ -202,7 +202,7 @@
                     Pasang Barang Kuliah
                 </h1>
                 <p class="text-xs sm:text-sm text-waris-subtle mt-0.5">
-                    Oper perlengkapan kuliahmu ke rekan sekampus yang membutuhkan. Tentukan formatnya: gratis, harga pas, atau barter.
+                    Bagikan atau tawarkan perlengkapan kuliahmu ke teman kampus yang membutuhkan. Pilih formatnya: gratis, harga pas, atau barter.
                 </p>
             </div>
 
@@ -496,7 +496,7 @@
 
                     <p class="text-xs text-waris-subtle flex items-center space-x-1.5">
                         <x-icon name="info" class="w-3.5 h-3.5 text-waris-primary-muted shrink-0" />
-                        <span>Foto yang jelas membantu rekan kampus lebih cepat merespons barangmu.</span>
+                        <span>Foto yang jelas membantu teman kampus lebih cepat merespons barangmu.</span>
                     </p>
                 </div>
 
@@ -545,10 +545,10 @@
                                              x-show="mode === 'gratis'"></div>
                                     </div>
                                 </div>
-                                <h3 class="font-bold text-xs text-waris-text">Hibah Rekan Kampus</h3>
-                                <p class="text-xs text-waris-subtle mt-0.5 leading-snug">Berikan gratis tanpa biaya sepeserpun untuk yang membutuhkan.</p>
+                                <h3 class="font-bold text-xs text-waris-text">Berbagi Gratis</h3>
+                                <p class="text-xs text-waris-subtle mt-0.5 leading-snug">Bagikan tanpa biaya untuk teman kampus yang membutuhkan.</p>
                             </div>
-                            <span class="text-xs font-bold text-waris-primary">Rp 0 (Cuma-cuma)</span>
+                            <span class="text-xs font-bold text-waris-primary">Rp 0 (Gratis)</span>
                         </label>
 
                         <!-- Mode Harga Pas -->
@@ -579,7 +579,7 @@
                                     </div>
                                 </div>
                                 <h3 class="font-bold text-xs text-waris-text">Jual Ramah Kantong</h3>
-                                <p class="text-xs text-waris-subtle mt-0.5 leading-snug">Harga tetap terjangkau tanpa perlu tawar-menawar berbelit.</p>
+                                <p class="text-xs text-waris-subtle mt-0.5 leading-snug">Harga tetap terjangkau tanpa perlu tawar-menawar.</p>
                             </div>
                             <span class="text-xs font-bold text-waris-accent-text">Nominal Pasti</span>
                         </label>
@@ -671,7 +671,7 @@
                                value="{{ old('contact_info', auth()->user()->phone ? 'WhatsApp: ' . auth()->user()->phone . ' (' . auth()->user()->name . ')' : '') }}"
                                placeholder="Contoh: WhatsApp 0812-3456-7890 (Andi)"
                                class="w-full text-xs sm:text-sm rounded-xl border-waris-border focus:border-waris-primary focus:ring-waris-primary py-2.5 px-3 bg-waris-surface-hover text-waris-text">
-                        <p class="text-xs text-waris-faint mt-1">Digunakan untuk koordinasi serah terima setelah peminat kamu setujui.</p>
+                        <p class="text-xs text-waris-faint mt-1">Digunakan untuk koordinasi ketemuan COD setelah peminat kamu setujui.</p>
                     </div>
 
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -687,7 +687,7 @@
 
                         <div>
                             <label for="time_handover" class="block text-xs font-semibold text-waris-text-secondary mb-1">
-                                Waktu Serah Terima <span class="text-waris-faint font-normal">(Opsional)</span>
+                                Jadwal Ketemuan <span class="text-waris-faint font-normal">(Opsional)</span>
                             </label>
                             <input type="text" id="time_handover" name="time_handover"
                                    value="{{ old('time_handover') }}"

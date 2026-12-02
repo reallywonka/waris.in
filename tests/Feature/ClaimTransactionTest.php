@@ -194,7 +194,7 @@ class ClaimTransactionTest extends TestCase
 
         $response->assertOk();
         $response->assertSee('Dashboard Pengajuan Saya');
-        $response->assertSee('Pengajuan Anda Disetujui!');
+        $response->assertSee('Pengajuan Kamu Disetujui!');
         $response->assertSee('081234567890'); // Kontak pemilik terbuka
         $response->assertSee('Perpustakaan Pusat Kampus'); // Titik COD terbuka
     }

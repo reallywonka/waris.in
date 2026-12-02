@@ -82,7 +82,7 @@
                         @elseif ($item->mode === 'gratis')
                             <span class="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-2xl text-xs font-bold bg-waris-primary text-white shadow-2xs">
                                 <x-icon name="gift" class="w-3.5 h-3.5 text-white" />
-                                <span>Gratis (Hibah)</span>
+                                <span>Gratis</span>
                             </span>
                         @elseif ($item->mode === 'barter')
                             <span class="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-2xl text-xs font-bold bg-waris-barter text-white shadow-2xs">
@@ -94,7 +94,7 @@
                         @if ($isOwner)
                             <span class="inline-flex items-center space-x-1 px-2.5 py-1 rounded-xl text-xs font-bold bg-waris-text/90 text-waris-primary-border border border-waris-primary-border/30">
                                 <x-icon name="user" class="w-3 h-3" />
-                                <span>Barang Anda Sendiri</span>
+                                <span>Barang Milik Kamu</span>
                             </span>
                         @endif
                     </div>
@@ -211,9 +211,9 @@
                         @else
                             <div class="flex items-center justify-between">
                                 <div>
-                                    <span class="text-[11px] font-bold text-waris-primary uppercase tracking-wider block">Gratis (Hibah Kampus)</span>
+                                    <span class="text-[11px] font-bold text-waris-primary uppercase tracking-wider block">Berbagi Gratis</span>
                                     <span class="text-2xl sm:text-3xl font-bold text-waris-text mt-1 block">
-                                        Rp 0 (Cuma-cuma)
+                                        Rp 0 (Gratis)
                                     </span>
                                 </div>
                                 <div class="w-12 h-12 rounded-xl bg-waris-primary-border/40 flex items-center justify-center text-waris-primary border border-waris-primary-border">
@@ -275,7 +275,7 @@
                                     <x-icon name="clock" class="w-4 h-4 text-waris-primary" />
                                 </div>
                                 <div>
-                                    <span class="text-[10px] text-waris-faint block font-semibold">Waktu Serah Terima</span>
+                                    <span class="text-[10px] text-waris-faint block font-semibold">Jadwal Ketemuan (COD)</span>
                                     <span class="text-waris-text font-bold truncate block">{{ $item->time_handover ?? 'Fleksibel sepulang kuliah' }}</span>
                                 </div>
                             </div>
@@ -309,7 +309,7 @@
                         <div class="space-y-3">
                             <div class="bg-waris-primary-soft border border-waris-primary-border text-waris-primary p-3.5 rounded-2xl text-xs flex items-center justify-between">
                                 <div>
-                                    <span class="font-bold block">Status Listing Barang Anda:</span>
+                                    <span class="font-bold block">Status Barang Kamu:</span>
                                     <span class="text-[11px]">{{ $item->claims->count() }} Mahasiswa Mengajukan Klaim / Barter</span>
                                 </div>
                                 <x-icon name="inbox" class="w-6 h-6 text-waris-primary" />
@@ -342,15 +342,15 @@
                                 <x-icon name="{{ $userClaim->status === 'approved' ? 'check' : ($userClaim->status === 'rejected' ? 'lock' : 'clock') }}" class="w-4 h-4" />
                             </div>
                             <span class="text-sm font-bold block">
-                                {{ $userClaim->status === 'approved' ? 'Pengajuan Anda Telah Disetujui Pemilik!' : ($userClaim->status === 'rejected' ? 'Pengajuan Anda Belum Terpilih' : 'Pengajuan Anda Sedang Ditinjau') }}
+                                {{ $userClaim->status === 'approved' ? 'Pengajuan Kamu Disetujui Pemilik!' : ($userClaim->status === 'rejected' ? 'Pengajuan Kamu Belum Terpilih' : 'Pengajuan Kamu Sedang Ditinjau') }}
                             </span>
                             <p class="text-xs opacity-90 max-w-sm mx-auto leading-relaxed">
                                 @if ($userClaim->status === 'approved')
-                                    Silakan hubungi pemilik barang via kontak yang terbuka di menu "Pengajuan Saya".
+                                    Silakan hubungi pemilik barang lewat kontak yang terbuka di menu "Pengajuan Saya".
                                 @elseif ($userClaim->status === 'pending')
-                                    Tunggu persetujuan dari pemilik barang. Kamu akan segera diberitahu begitu pemilik merespons.
+                                    Tunggu persetujuan dari pemilik barang. Kamu akan segera melihat kontaknya jika disetujui.
                                 @else
-                                    Barang ini dialokasikan kepada mahasiswa lain yang lebih membutuhkan.
+                                    Barang ini sudah dipilih untuk teman kampus lain yang membutuhkan.
                                 @endif
                             </p>
                             <div class="pt-1">
@@ -371,14 +371,14 @@
                                 </button>
                                 <p class="text-[11px] text-waris-faint text-center flex items-center justify-center space-x-1">
                                     <x-icon name="shield" class="w-3.5 h-3.5 text-waris-faint" />
-                                    <span>Nomor kontak Anda aman dan hanya terbuka ke pemilik jika pengajuan disetujui.</span>
+                                    <span>Nomor kontak kamu aman dan hanya terbuka ke pemilik jika pengajuan disetujui.</span>
                                 </p>
                             </div>
                         @else
                             <div class="bg-waris-primary-soft border border-waris-primary-border p-5 rounded-2xl text-center space-y-2.5">
                                 <span class="text-sm font-bold text-waris-text block">Tertarik dengan barang kuliah ini?</span>
                                 <p class="text-xs text-waris-primary leading-relaxed max-w-sm mx-auto font-medium">
-                                    Silakan masuk dengan akun mahasiswa Anda untuk mengajukan klaim atau barter tanpa perantara.
+                                    Silakan masuk dengan akun kamu untuk mengajukan klaim atau barter tanpa perantara.
                                 </p>
                                 <a href="{{ route('login') }}" 
                                    class="inline-block w-full py-3 px-4 bg-waris-primary hover:bg-waris-primary-hover text-white font-bold text-xs rounded-xl shadow-2xs transition-colors">
@@ -496,7 +496,7 @@
                                 <div>
                                     <div class="inline-flex items-center space-x-1.5 px-2.5 py-1 rounded-lg text-[11px] font-bold {{ $item->mode === 'barter' ? 'bg-waris-barter-soft text-waris-barter-text border border-waris-barter-border' : ($item->mode === 'harga_pas' ? 'bg-waris-accent-soft text-waris-accent-text border border-waris-accent-border' : 'bg-waris-primary-soft text-waris-primary border border-waris-primary-border') }}">
                                         <x-icon name="{{ $item->mode === 'barter' ? 'repeat' : ($item->mode === 'harga_pas' ? 'tag' : 'gift') }}" class="w-3.5 h-3.5" />
-                                        <span>Formulir Permohonan {{ $item->mode === 'barter' ? 'Tukar Barter' : ($item->mode === 'harga_pas' ? 'Beli Harga Pas' : 'Klaim Hibah') }}</span>
+                                        <span>Ajukan {{ $item->mode === 'barter' ? 'Tukar Barter' : ($item->mode === 'harga_pas' ? 'Beli Harga Pas' : 'Klaim Gratis') }}</span>
                                     </div>
                                     <h3 class="text-lg font-bold text-waris-text tracking-tight mt-1.5" id="modal-title">
                                         {{ $item->title }}
@@ -526,7 +526,7 @@
 
                                     <div>
                                         <label for="offered_item_desc" class="block text-xs font-bold text-waris-text-secondary mb-1">
-                                            Barang yang Anda Tawarkan untuk Ditukar <span class="text-waris-danger">*</span>
+                                            Barang yang Kamu Tawarkan untuk Ditukar <span class="text-waris-danger">*</span>
                                         </label>
                                         <textarea id="offered_item_desc" 
                                                   name="offered_item_desc" 
@@ -548,7 +548,7 @@
                                 <!-- Kontak WhatsApp -->
                                 <div>
                                     <label for="contact_info" class="block text-xs font-bold text-waris-text-secondary mb-1">
-                                        Nomor Kontak / WhatsApp Anda <span class="text-waris-danger">*</span>
+                                        Nomor Kontak / WhatsApp Kamu <span class="text-waris-danger">*</span>
                                     </label>
                                     <div class="relative">
                                         <input type="text" 
@@ -576,7 +576,7 @@
                                               name="message" 
                                               rows="3" 
                                               required
-                                              placeholder="Ceritakan singkat mengapa Anda membutuhkan barang ini atau waktu luang Anda untuk ketemuan COD di kampus..."
+                                              placeholder="Ceritakan singkat kenapa kamu membutuhkan barang ini atau waktu luangmu untuk ketemuan COD di kampus..."
                                               class="w-full text-xs rounded-xl border-waris-border focus:border-waris-primary focus:ring-waris-primary shadow-2xs bg-waris-surface text-waris-text">{{ old('message') }}</textarea>
                                     @error('message')
                                         <p class="text-[11px] text-waris-danger mt-1 font-medium">{{ $message }}</p>
@@ -603,7 +603,7 @@
                                     </button>
                                     <button type="submit" 
                                             class="px-5 py-2.5 rounded-xl bg-waris-primary hover:bg-waris-primary-hover text-white text-xs font-bold shadow-2xs hover:shadow-xs transition-colors flex items-center space-x-1.5 cursor-pointer">
-                                        <span>Kirim Permohonan</span>
+                                        <span>Kirim Pengajuan</span>
                                         <x-icon name="arrow-right" class="w-3.5 h-3.5" />
                                     </button>
                                 </div>

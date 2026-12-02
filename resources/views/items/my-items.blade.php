@@ -13,7 +13,7 @@
                     Manajemen Barang Saya
                 </h1>
                 <p class="text-xs sm:text-sm text-waris-subtle mt-1">
-                    Kelola dan pantau seluruh perlengkapan kuliah yang Anda pasang di katalog waris.in.
+                    Kelola dan pantau semua perlengkapan kuliah yang kamu pasang di katalog waris.in.
                 </p>
             </div>
 
@@ -166,12 +166,12 @@
 
                                 <form method="POST" 
                                       action="{{ route('items.destroy', $item) }}" 
-                                      data-confirm="Apakah Anda yakin ingin menghapus barang &quot;{{ addslashes($item->title) }}&quot;?"
+                                      data-confirm="Yakin ingin menghapus barang &quot;{{ addslashes($item->title) }}&quot;?"
                                       data-confirm-title="Hapus Barang Ini?"
                                       data-confirm-button="Ya, Hapus Barang"
                                       data-confirm-color="rose"
                                       data-confirm-icon="trash"
-                                      data-confirm-note="Listing barang beserta seluruh data riwayat peminat terkait akan dihapus secara permanen dari waris.in."
+                                      data-confirm-note="Listing barang beserta riwayat peminatnya akan dihapus permanen dari waris.in."
                                       class="inline-flex">
                                     @csrf
                                     @method('DELETE')
@@ -200,7 +200,7 @@
                 <div>
                     <h3 class="text-base font-bold text-waris-text">Belum Ada Barang yang Dipasang</h3>
                     <p class="text-xs text-waris-subtle mt-1 leading-relaxed">
-                        Anda belum memiliki barang yang terpasang di waris.in. Punya buku, kalkulator, atau alat praktikum yang sudah tidak terpakai? Pasang sekarang!
+                        Kamu belum memasang barang di waris.in. Punya buku, kalkulator, atau alat praktikum yang sudah tidak terpakai? Pasang sekarang.
                     </p>
                 </div>
                 <div>

@@ -5,10 +5,10 @@
         <div class="md:col-span-5 bg-waris-primary-soft/80 p-6 lg:p-8 flex flex-col justify-between border-b md:border-b-0 md:border-r border-waris-border">
             <div>
                 <h2 class="mt-2 text-xl lg:text-2xl font-bold text-waris-text leading-snug">
-                    Ekosistem estafet barang kampus termudah.
+                    Platform sharing &amp; tukar barang kampus.
                 </h2>
                 <p class="mt-2 text-xs text-waris-muted leading-relaxed">
-                    Hibahkan buku, perlengkapan kos, atau barter alat praktikum langsung ke sesama mahasiswa tanpa perantara.
+                    Bagikan gratis, jual harga pas, atau tukar buku, perlengkapan kos, dan alat praktikum langsung bersama teman kampus.
                 </p>
 
                 <!-- Keunggulan -->
@@ -19,7 +19,7 @@
                         </div>
                         <div>
                             <h4 class="font-semibold text-xs text-waris-text">Sesama Mahasiswa</h4>
-                            <p class="text-[11px] text-waris-subtle">Terhubung langsung antar fakultas untuk saling oper barang kuliah.</p>
+                            <p class="text-[11px] text-waris-subtle">Terhubung langsung antarjurusan untuk saling berbagi kebutuhan kuliah.</p>
                         </div>
                     </div>
 
@@ -28,15 +28,15 @@
                             <x-icon name="shield" class="w-4 h-4" />
                         </div>
                         <div>
-                            <h4 class="font-semibold text-xs text-waris-text">Bebas Akses Email Pribadi</h4>
-                            <p class="text-[11px] text-waris-subtle">Daftar cukup dengan email aktif biasa (Gmail, dsb.) plus NIM.</p>
+                            <h4 class="font-semibold text-xs text-waris-text">Daftar Pakai Email Pribadi</h4>
+                            <p class="text-[11px] text-waris-subtle">Cukup gunakan email aktif (Gmail, dan sejenisnya) beserta NIM kamu.</p>
                         </div>
                     </div>
                 </div>
             </div>
 
             <div class="mt-6 pt-3 border-t border-waris-primary/10 text-[11px] text-waris-subtle">
-                waris.in &mdash; Estafet Barang Kampus
+                waris.in &mdash; Platform Sharing &amp; Tukar Barang Kampus
             </div>
         </div>
 
@@ -139,7 +139,7 @@
                         <label class="flex items-start cursor-pointer">
                             <input type="checkbox" required class="mt-0.5 rounded border-waris-border-strong text-waris-primary shadow-xs focus:ring-waris-primary cursor-pointer">
                             <span class="ms-2 text-[11px] text-waris-muted leading-tight">
-                                Saya menyetujui komitmen etika komunitas mahasiswa dalam berbagi barang secara bertanggung jawab.
+                                Saya berkomitmen menggunakan platform ini dengan jujur dan bertanggung jawab bersama teman kampus.
                             </span>
                         </label>
                     </div>

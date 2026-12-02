@@ -16,7 +16,7 @@ class ClaimController extends Controller
     {
         // 1. Validasi Pemilik: Tidak boleh mengklaim barang milik sendiri
         if ($item->user_id === auth()->id()) {
-            return back()->with('error', 'Anda tidak dapat mengajukan klaim untuk barang milik Anda sendiri.');
+            return back()->with('error', 'Kamu tidak bisa mengajukan klaim untuk barang milik sendiri.');
         }
 
         // 2. Validasi Ketersediaan: Barang harus berstatus 'available'
@@ -30,7 +30,7 @@ class ClaimController extends Controller
             ->first();
 
         if ($existingClaim) {
-            return back()->with('error', 'Anda sudah pernah mengajukan klaim untuk barang ini.');
+            return back()->with('error', 'Kamu sudah pernah mengajukan klaim untuk barang ini.');
         }
 
         // 4. Validasi Input Form
@@ -50,7 +50,7 @@ class ClaimController extends Controller
             'contact_info.min' => 'Nomor kontak minimal 8 digit.',
             'message.required' => 'Pesan singkat atau alasan kebutuhan wajib diisi.',
             'message.min' => 'Pesan singkat minimal 5 karakter.',
-            'offered_item_desc.required' => 'Deskripsikan barang yang Anda tawarkan untuk barter.',
+            'offered_item_desc.required' => 'Deskripsikan barang yang kamu tawarkan untuk barter.',
         ];
 
         $validated = $request->validate($rules, $messages);
@@ -66,7 +66,7 @@ class ClaimController extends Controller
         ]);
 
         return redirect()->route('items.show', $item)
-            ->with('success', 'Permohonan klaim berhasil dikirim! Silakan pantau perkembangannya di menu Pengajuan Saya.');
+            ->with('success', 'Pengajuan berhasil dikirim! Pantau statusnya di menu Pengajuan Saya.');
     }
 
     /**
@@ -118,7 +118,7 @@ class ClaimController extends Controller
         // Pastikan hanya pemilik barang yang dapat menyetujui klaim
         $claim->load('item');
         if ($claim->item->user_id !== auth()->id()) {
-            abort(403, 'Akses ditolak. Anda bukan pemilik dari barang ini.');
+            abort(403, 'Akses ditolak. Kamu bukan pemilik dari barang ini.');
         }
 
         if ($claim->status !== 'pending') {
@@ -132,7 +132,7 @@ class ClaimController extends Controller
                 $item = Item::where('id', $claim->item_id)->lockForUpdate()->firstOrFail();
 
                 if ($item->status !== 'available') {
-                    throw new \Exception('Barang ini sudah tidak dalam status tersedia atau telah disetujui sebelumnya.');
+                    throw new \Exception('Barang ini sudah tidak tersedia atau sudah disetujui sebelumnya.');
                 }
 
                 // 1. Kunci status barang
@@ -149,7 +149,7 @@ class ClaimController extends Controller
                     ->update(['status' => 'rejected']);
             });
 
-            return back()->with('success', 'Pengajuan berhasil disetujui! Status barang otomatis terkunci dan kontak WhatsApp mahasiswa peminat telah terbuka.');
+            return back()->with('success', 'Pengajuan disetujui! Status barang otomatis terkunci dan kontak WhatsApp peminat sudah terbuka.');
         } catch (\Exception $e) {
             return back()->with('error', 'Gagal memproses persetujuan: '.$e->getMessage());
         }
@@ -162,7 +162,7 @@ class ClaimController extends Controller
     {
         $claim->load('item');
         if ($claim->item->user_id !== auth()->id()) {
-            abort(403, 'Akses ditolak. Anda bukan pemilik dari barang ini.');
+            abort(403, 'Akses ditolak. Kamu bukan pemilik dari barang ini.');
         }
 
         if ($claim->status !== 'pending') {
@@ -171,7 +171,7 @@ class ClaimController extends Controller
 
         $claim->update(['status' => 'rejected']);
 
-        return back()->with('info', 'Pengajuan mahasiswa tersebut telah ditolak.');
+        return back()->with('info', 'Pengajuan tersebut telah ditolak.');
     }
 
     /**

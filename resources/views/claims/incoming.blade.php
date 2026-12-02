@@ -21,7 +21,7 @@
                     Dashboard Pengajuan Masuk
                 </h1>
                 <p class="text-xs sm:text-sm text-waris-subtle mt-1">
-                    Kelola dan seleksi permohonan klaim atau barter dari sesama mahasiswa untuk barang yang Anda pasang.
+                    Kelola dan pilih pengajuan klaim atau barter dari teman kampus untuk barang yang kamu pasang.
                 </p>
             </div>
 
@@ -73,7 +73,7 @@
                     <select name="item_id" 
                             onchange="this.form.submit()" 
                             class="w-full text-xs rounded-xl border-waris-border focus:border-waris-primary focus:ring-waris-primary shadow-2xs bg-waris-surface text-waris-text">
-                        <option value="">Semua Barang Anda</option>
+                        <option value="">Semua Barang Kamu</option>
                         @foreach ($myItems as $myItem)
                             <option value="{{ $myItem->id }}" {{ request('item_id') == $myItem->id ? 'selected' : '' }}>
                                 {{ Str::limit($myItem->title, 28) }}
@@ -188,7 +188,7 @@
                                 
                                 @if ($claim->status === 'pending')
                                     <div class="space-y-2">
-                                        <span class="text-[11px] font-bold text-waris-faint uppercase tracking-wider block">Tindakan Pemilik:</span>
+                                        <span class="text-[11px] font-bold text-waris-faint uppercase tracking-wider block">Keputusan Pemilik:</span>
                                         
                                         @if ($claim->item->status === 'available')
                                             <button type="button"
@@ -206,7 +206,7 @@
                                             <!-- Tombol Tolak -->
                                             <form method="POST" 
                                                   action="{{ route('claims.reject', $claim) }}" 
-                                                  data-confirm="Tolak permohonan dari {{ addslashes($claim->claimant->name) }} untuk barang ini?"
+                                                  data-confirm="Tolak pengajuan dari {{ addslashes($claim->claimant->name) }} untuk barang ini?"
                                                   data-confirm-title="Tolak Pengajuan Peminat?"
                                                   data-confirm-button="Ya, Tolak Pengajuan"
                                                   data-confirm-color="rose"
@@ -235,7 +235,7 @@
                                         if (str_starts_with($cleanPhone, '0')) {
                                             $cleanPhone = '62' . substr($cleanPhone, 1);
                                         }
-                                        $waUrl = 'https://wa.me/' . $cleanPhone . '?text=' . urlencode("Halo {$claim->claimant->name}, saya telah menyetujui pengajuan Anda untuk barang '{$claim->item->title}' di waris.in. Kapan bisa ketemuan COD di kampus?");
+                                        $waUrl = 'https://wa.me/' . $cleanPhone . '?text=' . urlencode("Halo {$claim->claimant->name}, saya sudah menyetujui pengajuan kamu untuk barang '{$claim->item->title}' di waris.in. Kapan bisa ketemuan COD di kampus?");
                                     @endphp
 
                                     <div class="p-4 bg-waris-primary-soft rounded-2xl border border-waris-primary-border space-y-3">
@@ -293,7 +293,7 @@
                         @if (request()->filled('status'))
                             Tidak ditemukan pengajuan dengan status "{{ request('status') }}".
                         @else
-                            Saat ini belum ada mahasiswa yang mengajukan klaim atau barter untuk barang yang Anda pasang.
+                            Saat ini belum ada mahasiswa yang mengajukan klaim atau barter untuk barang yang kamu pasang.
                         @endif
                     </p>
                 </div>
@@ -343,7 +343,7 @@
                                 Konfirmasi Persetujuan Klaim
                             </h3>
                             <p class="text-xs text-waris-subtle mt-0.5">
-                                Serahkan barang kepada <span class="font-bold text-waris-text" x-text="selectedClaim ? selectedClaim.claimantName : ''"></span>
+                                Pilih <span class="font-bold text-waris-text" x-text="selectedClaim ? selectedClaim.claimantName : ''"></span> untuk menerima barang ini
                             </p>
                         </div>
                     </div>
@@ -351,12 +351,12 @@
                     <div class="p-4 bg-waris-accent-soft rounded-2xl border border-waris-accent-border text-xs text-waris-accent-text space-y-2">
                         <span class="font-bold block flex items-center space-x-1">
                             <x-icon name="shield" class="w-4 h-4 text-waris-accent shrink-0" />
-                            <span>Konsekuensi Persetujuan Transaksi:</span>
+                            <span>Hal yang Terjadi Setelah Disetujui:</span>
                         </span>
                         <ul class="list-disc list-inside space-y-1 text-[11px] leading-relaxed">
-                            <li>Status barang akan otomatis diubah menjadi <strong>Terkunci (Locked)</strong>.</li>
-                            <li>Seluruh pengajuan pending lainnya untuk barang ini akan <strong>otomatis ditolak</strong> oleh sistem.</li>
-                            <li>Nomor kontak WhatsApp mahasiswa peminat akan langsung terbuka untuk Anda.</li>
+                            <li>Status barang otomatis berubah menjadi <strong>Terkunci</strong>.</li>
+                            <li>Pengajuan pending lainnya untuk barang ini akan <strong>otomatis ditolak</strong> oleh sistem.</li>
+                            <li>Nomor WhatsApp peminat langsung terbuka untuk kamu hubungi.</li>
                         </ul>
                     </div>
 

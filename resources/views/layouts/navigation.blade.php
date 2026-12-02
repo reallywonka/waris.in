@@ -191,7 +191,7 @@
                                         <button type="submit" 
                                                 class="w-full text-left px-3.5 py-2.5 text-xs font-bold text-waris-danger hover:bg-waris-danger-soft rounded-xl flex items-center space-x-2.5 transition-colors cursor-pointer">
                                             <x-icon name="log-out" class="w-4 h-4 text-waris-danger" />
-                                            <span>Keluar Sesi</span>
+                                            <span>Keluar</span>
                                         </button>
                                     </form>
                                 </div>
@@ -307,7 +307,7 @@
                         <button type="submit" 
                                 class="w-full text-left px-3.5 py-2.5 rounded-xl text-xs font-bold text-waris-danger hover:bg-waris-danger-soft flex items-center space-x-2 cursor-pointer">
                             <x-icon name="log-out" class="w-4 h-4 text-waris-danger" />
-                            <span>Keluar Sesi</span>
+                            <span>Keluar</span>
                         </button>
                     </form>
                 </div>

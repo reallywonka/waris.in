@@ -145,8 +145,8 @@
                     <label class="relative flex flex-col p-4 rounded-2xl border-2 cursor-pointer transition-all"
                            :class="mode === 'gratis' ? 'border-waris-primary bg-waris-primary-soft/50' : 'border-waris-border hover:border-waris-border-strong bg-waris-surface'">
                         <input type="radio" name="mode" value="gratis" x-model="mode" class="sr-only">
-                        <span class="text-xs font-bold text-waris-primary">Hibah / Gratis (Rp 0)</span>
-                        <span class="text-[11px] text-waris-subtle mt-1">Diberikan secara cuma-cuma</span>
+                        <span class="text-xs font-bold text-waris-primary">Berbagi Gratis (Rp 0)</span>
+                        <span class="text-[11px] text-waris-subtle mt-1">Dibagikan gratis tanpa biaya</span>
                     </label>
 
                     <label class="relative flex flex-col p-4 rounded-2xl border-2 cursor-pointer transition-all"
@@ -187,7 +187,7 @@
                 <!-- Input Ekspektasi Barter -->
                 <div x-show="mode === 'barter'" x-transition class="space-y-1">
                     <label for="barter_request" class="block text-xs font-bold text-waris-text-secondary">
-                        Barang yang Anda Harapkan Sebagai Penukar <span class="text-waris-danger">*</span>
+                        Barang Penukar yang Kamu Cari <span class="text-waris-danger">*</span>
                     </label>
                     <input type="text" 
                            id="barter_request" 
@@ -205,13 +205,13 @@
             <div class="bg-waris-surface rounded-3xl p-6 sm:p-7 border border-waris-border shadow-2xs space-y-5">
                 <div class="flex items-center space-x-2 text-sm font-bold text-waris-text pb-2 border-b border-waris-surface-muted">
                     <x-icon name="map-pin" class="w-4 h-4 text-waris-primary" />
-                    <span>Rencana Pertemuan & Kontak COD Kampus</span>
+                    <span>Rencana Ketemuan &amp; Kontak COD Kampus</span>
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
                         <label for="meetup_location" class="block text-xs font-bold text-waris-text-secondary mb-1">
-                            Titik Lokasi Pertemuan di Kampus
+                            Titik Lokasi COD Kampus
                         </label>
                         <input type="text" 
                                id="meetup_location" 
@@ -223,7 +223,7 @@
 
                     <div>
                         <label for="time_handover" class="block text-xs font-bold text-waris-text-secondary mb-1">
-                            Waktu Serah Terima Fleksibel
+                            Jadwal Ketemuan Fleksibel
                         </label>
                         <input type="text" 
                                id="time_handover" 
@@ -236,7 +236,7 @@
 
                 <div>
                     <label for="contact_info" class="block text-xs font-bold text-waris-text-secondary mb-1">
-                        Nomor WhatsApp / Kontak Anda <span class="text-waris-danger">*</span>
+                        Nomor WhatsApp / Kontak Kamu <span class="text-waris-danger">*</span>
                     </label>
                     <input type="text" 
                            id="contact_info" 
@@ -245,7 +245,7 @@
                            value="{{ old('contact_info', $item->contact_info) }}"
                            class="w-full text-xs rounded-xl border-waris-border focus:border-waris-primary focus:ring-waris-primary shadow-2xs bg-waris-surface text-waris-text">
                     <p class="text-[11px] text-waris-faint mt-1">
-                        Kontak Anda hanya dibagikan ke peminat yang pengajuannya Anda setujui.
+                        Kontak kamu hanya dibagikan ke peminat yang pengajuannya kamu setujui.
                     </p>
                 </div>
             </div>

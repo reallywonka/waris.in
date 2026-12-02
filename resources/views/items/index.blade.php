@@ -12,7 +12,7 @@
                     Cari Perlengkapan Kuliah
                 </h1>
                 <p class="text-xs sm:text-sm text-waris-muted mt-1 max-w-xl leading-relaxed">
-                    Jelajahi perlengkapan kuliah dari sesama rekan kampus. Hibahkan, barter, atau beli barang ramah kantong langsung COD di kampus.
+                    Jelajahi perlengkapan kuliah dari teman kampus. Bagikan gratis, barter, atau beli dengan harga pas langsung COD di kampus.
                 </p>
             </div>
 
@@ -178,9 +178,9 @@
                     <x-icon name="recycle" class="w-6 h-6 text-waris-primary-border" />
                 </div>
                 <div class="space-y-1">
-                    <h3 class="font-bold text-base sm:text-lg">Punya barang kuliah nganggur di kosan?</h3>
+                    <h3 class="font-bold text-base sm:text-lg">Punya barang kuliah yang sudah tidak terpakai di kos?</h3>
                     <p class="text-xs sm:text-sm text-waris-primary-soft/90 leading-relaxed max-w-xl">
-                        Bantu teman kampusmu yang sedang butuh alat praktikum, buku, atau perlengkapan kuliah. Pasang sekarang dalam hitungan menit!
+                        Bantu teman kampusmu yang sedang butuh alat praktikum, buku, atau perlengkapan kuliah. Pasang sekarang dalam hitungan menit.
                     </p>
                 </div>
             </div>

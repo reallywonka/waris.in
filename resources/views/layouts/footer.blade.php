@@ -10,7 +10,7 @@
                     </div>
                     <div>
                         <h4 class="text-xs sm:text-sm font-bold text-waris-text">Tanpa Biaya Tambahan</h4>
-                        <p class="text-xs text-waris-subtle mt-0.5 leading-relaxed">100% pertukaran mandiri langsung antar mahasiswa kampus tanpa potongan komisi.</p>
+                        <p class="text-xs text-waris-subtle mt-0.5 leading-relaxed">Transaksi langsung antarmahasiswa tanpa potongan komisi platform.</p>
                     </div>
                 </div>
 
@@ -20,8 +20,8 @@
                         <x-icon name="repeat" class="w-5 h-5 text-waris-barter" strokeWidth="1.75" />
                     </div>
                     <div>
-                        <h4 class="text-xs sm:text-sm font-bold text-waris-text">Serah Terima Langsung</h4>
-                        <p class="text-xs text-waris-subtle mt-0.5 leading-relaxed">COD di area kampus, periksa kondisi barang secara langsung sebelum deal.</p>
+                        <h4 class="text-xs sm:text-sm font-bold text-waris-text">Ketemuan Langsung (COD)</h4>
+                        <p class="text-xs text-waris-subtle mt-0.5 leading-relaxed">COD di area kampus supaya bisa cek kondisi barang langsung sebelum sepakat.</p>
                     </div>
                 </div>
 
@@ -31,8 +31,8 @@
                         <x-icon name="message-circle" class="w-5 h-5 text-waris-accent" strokeWidth="1.75" />
                     </div>
                     <div>
-                        <h4 class="text-xs sm:text-sm font-bold text-waris-text">Komunitas Terbuka</h4>
-                        <p class="text-xs text-waris-subtle mt-0.5 leading-relaxed">Saling bantu kebutuhan kuliah dari angkatan ke angkatan dengan aman.</p>
+                        <h4 class="text-xs sm:text-sm font-bold text-waris-text">Sesama Teman Kampus</h4>
+                        <p class="text-xs text-waris-subtle mt-0.5 leading-relaxed">Saling bantu memenuhi kebutuhan kuliah antarangkatan dengan nyaman dan aman.</p>
                     </div>
                 </div>
             </div>
@@ -52,11 +52,11 @@
                     </span>
                 </div>
                 <p class="text-xs text-waris-muted leading-relaxed max-w-sm">
-                    Oper barang kuliah yang sudah beres kamu pakai. Dari buku kuliah, alat laboratorium, sampai perlengkapan kos. Lebih hemat dan tepat guna.
+                    Oper barang kuliah yang sudah selesai kamu pakai &mdash; mulai dari buku, alat praktikum, hingga perlengkapan kos. Lebih hemat dan tepat guna.
                 </p>
                 <div class="pt-1 flex items-center space-x-2 text-xs font-semibold text-waris-primary">
                     <span class="w-2 h-2 rounded-full bg-waris-primary-muted animate-pulse"></span>
-                    <span>Platform Mahasiswa &bull; Estafet Barang Kampus</span>
+                    <span>Platform Sharing &amp; Tukar Barang Kampus</span>
                 </div>
             </div>
 
@@ -79,10 +79,10 @@
                         </li>
                     @else
                         <li>
-                            <a href="{{ route('login') }}" class="hover:text-waris-primary transition-colors">Masuk Akun</a>
+                            <a href="{{ route('login') }}" class="hover:text-waris-primary transition-colors">Masuk</a>
                         </li>
                         <li>
-                            <a href="{{ route('register') }}" class="hover:text-waris-primary transition-colors">Daftar Sekarang</a>
+                            <a href="{{ route('register') }}" class="hover:text-waris-primary transition-colors">Daftar Akun</a>
                         </li>
                     @endauth
                 </ul>
@@ -90,12 +90,12 @@
 
             <!-- Kolom Mode Transaksi -->
             <div class="md:col-span-4 space-y-3.5">
-                <h5 class="text-xs font-bold uppercase tracking-wider text-waris-text">Mode Transaksi</h5>
+                <h5 class="text-xs font-bold uppercase tracking-wider text-waris-text">Pilihan Mode</h5>
                 <ul class="space-y-2.5 text-xs text-waris-muted font-medium">
                     <li>
                         <a href="{{ route('items.index', ['mode' => 'gratis']) }}" class="hover:text-waris-primary transition-colors flex items-center space-x-2">
                             <span class="w-1.5 h-1.5 rounded-full bg-waris-primary-muted"></span>
-                            <span>Gratis (Hibah)</span>
+                            <span>Berbagi Gratis</span>
                         </a>
                     </li>
                     <li>
@@ -121,7 +121,7 @@
                 &copy; {{ date('Y') }} waris.in. Hak Cipta Dilindungi.
             </div>
             <div class="flex items-center space-x-4 font-medium">
-                <span>Estafet Barang Kampus</span>
+                <span>Platform Sharing &amp; Tukar Barang</span>
             </div>
         </div>
     </div>

@@ -203,7 +203,7 @@ class ItemController extends Controller
         }
 
         return redirect()->route('items.show', $item)
-            ->with('success', 'Barang berhasil dipublikasikan ke katalog waris.in!');
+            ->with('success', 'Barang berhasil dipasang ke katalog waris.in!');
     }
 
     /**
@@ -239,7 +239,7 @@ class ItemController extends Controller
     public function edit(Item $item)
     {
         if ($item->user_id !== auth()->id()) {
-            abort(403, 'Anda tidak berhak mengedit barang milik pengguna lain.');
+            abort(403, 'Kamu tidak berhak mengedit barang milik pengguna lain.');
         }
 
         $categories = Item::CATEGORIES;
@@ -254,7 +254,7 @@ class ItemController extends Controller
     public function update(Request $request, Item $item)
     {
         if ($item->user_id !== auth()->id()) {
-            abort(403, 'Anda tidak berhak mengedit barang milik pengguna lain.');
+            abort(403, 'Kamu tidak berhak mengedit barang milik pengguna lain.');
         }
 
         $validated = $request->validate([
@@ -295,13 +295,13 @@ class ItemController extends Controller
     public function destroy(Item $item)
     {
         if ($item->user_id !== auth()->id()) {
-            abort(403, 'Anda tidak berhak menghapus barang milik pengguna lain.');
+            abort(403, 'Kamu tidak berhak menghapus barang milik pengguna lain.');
         }
 
         // Hapus barang beserta relasi foto cascade
         $item->delete();
 
         return redirect()->route('items.my')
-            ->with('success', 'Barang berhasil dihapus dari daftar barang Anda.');
+            ->with('success', 'Barang berhasil dihapus dari daftar barang kamu.');
     }
 }

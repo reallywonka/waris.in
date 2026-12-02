@@ -61,7 +61,7 @@ class ItemDetailTest extends TestCase
         $response = $this->actingAs($owner)->get(route('items.show', $item));
 
         $response->assertStatus(200);
-        $response->assertSee('Barang Anda Sendiri');
+        $response->assertSee('Barang Milik Kamu');
         $response->assertSee('Kelola Barang Saya');
     }
 
@@ -85,7 +85,7 @@ class ItemDetailTest extends TestCase
 
         $response->assertStatus(200);
         $response->assertSee('Ajukan Pembelian Harga Pas');
-        $response->assertSee('Formulir Permohonan Beli Harga Pas');
+        $response->assertSee('Ajukan Beli Harga Pas');
         $response->assertSee(route('claims.store', $item));
         $response->assertDontSee('style="display: none;" class="fixed inset-0 z-50 overflow-y-auto"', false);
     }

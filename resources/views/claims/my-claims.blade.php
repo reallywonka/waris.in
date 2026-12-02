@@ -13,7 +13,7 @@
                     Dashboard Pengajuan Saya
                 </h1>
                 <p class="text-xs sm:text-sm text-waris-subtle mt-1">
-                    Pantau status permohonan klaim dan tawaran barter barang yang Anda kirimkan ke sesama mahasiswa.
+                    Pantau status pengajuan klaim dan tawaran barter yang kamu kirim ke teman kampus.
                 </p>
             </div>
 
@@ -80,7 +80,7 @@
 
                                 <div class="space-y-2 bg-waris-surface-hover p-4 rounded-2xl border border-waris-surface-muted text-xs">
                                     <div class="flex items-center justify-between text-waris-faint text-[10px] uppercase font-bold tracking-wider">
-                                        <span>Rincian Pengajuan Anda:</span>
+                                        <span>Rincian Pengajuan Kamu:</span>
                                         <span>Dikirim {{ $claim->created_at->diffForHumans() }}</span>
                                     </div>
                                     
@@ -90,13 +90,13 @@
 
                                     @if ($claim->offered_item_desc)
                                         <div class="pt-2 border-t border-waris-border/60">
-                                            <span class="text-[10px] font-bold text-waris-barter-text uppercase tracking-wider block">Tawaran Barter Anda:</span>
+                                            <span class="text-[10px] font-bold text-waris-barter-text uppercase tracking-wider block">Tawaran Barter Kamu:</span>
                                             <span class="font-bold text-waris-text block mt-0.5">{{ $claim->offered_item_desc }}</span>
                                         </div>
                                     @endif
 
                                     <div class="pt-1 text-[11px] text-waris-faint">
-                                        Kontak Anda: <span class="font-mono font-medium text-waris-muted">{{ $claim->contact_info }}</span>
+                                        Kontak Kamu: <span class="font-mono font-medium text-waris-muted">{{ $claim->contact_info }}</span>
                                     </div>
                                 </div>
 
@@ -119,11 +119,11 @@
                                     <div class="p-4 bg-waris-primary-soft rounded-2xl border border-waris-primary-border space-y-3">
                                         <div class="flex items-center space-x-1.5 text-waris-primary">
                                             <span class="w-2.5 h-2.5 rounded-full bg-waris-primary-muted animate-ping"></span>
-                                            <span class="text-xs font-bold">Pengajuan Anda Disetujui!</span>
+                                            <span class="text-xs font-bold">Pengajuan Kamu Disetujui!</span>
                                         </div>
 
                                         <p class="text-[11px] text-waris-primary leading-relaxed">
-                                            Pemilik telah memilih Anda! Silakan langsung hubungi pemilik melalui WhatsApp untuk koordinasi COD.
+                                            Pemilik sudah memilih kamu! Silakan langsung hubungi pemilik lewat WhatsApp untuk koordinasi COD.
                                         </p>
 
                                         <div class="bg-waris-surface p-3 rounded-xl border border-waris-primary-border space-y-1.5">
@@ -137,7 +137,7 @@
                                             </div>
                                             @if ($claim->item->time_handover)
                                                 <div class="text-[11px]">
-                                                    <span class="text-waris-faint block font-semibold">Waktu Serah Terima:</span>
+                                                    <span class="text-waris-faint block font-semibold">Jadwal Ketemuan (COD):</span>
                                                     <span class="text-waris-text font-bold block">{{ $claim->item->time_handover }}</span>
                                                 </div>
                                             @endif
@@ -159,7 +159,7 @@
                                             <span class="text-xs font-bold">Sedang Menunggu Konfirmasi</span>
                                         </div>
                                         <p class="text-[11px] text-waris-accent-text leading-relaxed">
-                                            Pemilik barang sedang meninjau permohonan Anda. Nomor kontak pemilik akan otomatis terbuka di sini begitu pengajuan disetujui.
+                                            Pemilik barang sedang meninjau pengajuan kamu. Nomor kontak pemilik otomatis terbuka di sini begitu disetujui.
                                         </p>
                                         <div class="pt-1">
                                             <a href="{{ route('items.show', $claim->item) }}" class="inline-block text-xs font-bold text-waris-accent-text underline">
@@ -175,7 +175,7 @@
                                             <span class="text-xs font-bold">Belum Terpilih</span>
                                         </div>
                                         <p class="text-[11px] text-waris-subtle leading-relaxed">
-                                            Barang ini telah dialokasikan kepada mahasiswa lain yang lebih membutuhkan. Jangan berkecil hati ya!
+                                            Barang ini sudah dipilih untuk teman kampus lain yang membutuhkan. Tetap semangat mencari kebutuhan kuliahmu ya.
                                         </p>
                                         <a href="{{ route('items.index', ['category' => $claim->item->category]) }}" class="inline-block text-xs font-bold text-waris-primary underline pt-1">
                                             Cari barang lain di kategori ini &rarr;
@@ -205,7 +205,7 @@
                         @if (request()->filled('status'))
                             Tidak ada pengajuan dengan status "{{ request('status') }}".
                         @else
-                            Anda belum pernah mengajukan permohonan klaim atau barter barang. Temukan barang kuliah yang Anda butuhkan di katalog sekarang!
+                            Kamu belum pernah mengajukan klaim atau barter barang. Temukan perlengkapan kuliah yang kamu butuhkan di katalog sekarang.
                         @endif
                     </p>
                 </div>
