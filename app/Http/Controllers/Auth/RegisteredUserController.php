@@ -20,7 +20,9 @@ class RegisteredUserController extends Controller
      */
     public function create(): View
     {
-        return view('auth.register');
+        return view('auth.register', [
+            'faculties' => User::FACULTIES,
+        ]);
     }
 
     /**
@@ -33,6 +35,7 @@ class RegisteredUserController extends Controller
         $request->validate([
             'name' => ['required', 'string', 'max:255'],
             'nim' => ['required', 'string', 'max:20', 'unique:'.User::class],
+            'faculty' => ['nullable', 'string', 'max:100'],
             'study_program' => ['nullable', 'string', 'max:100'],
             'semester' => ['nullable', 'integer', 'min:1', 'max:14'],
             'email' => ['required', 'string', 'lowercase', 'email', 'max:255', 'unique:'.User::class],
@@ -42,6 +45,7 @@ class RegisteredUserController extends Controller
         $user = User::create([
             'name' => $request->name,
             'nim' => $request->nim,
+            'faculty' => $request->filled('faculty') ? $request->faculty : null,
             'study_program' => $request->study_program ?? 'Program Studi',
             'semester' => $request->semester ?? 1,
             'email' => $request->email,

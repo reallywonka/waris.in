@@ -82,12 +82,23 @@
                         </div>
                     </div>
 
-                    <!-- Baris: Program Studi & Semester -->
+                    <!-- Baris: Fakultas, Program Studi & Semester -->
                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-                        <div class="sm:col-span-2">
-                            <label for="study_program" class="block text-xs font-semibold text-waris-text-secondary mb-0.5">Program Studi / Jurusan <span class="text-waris-danger">*</span></label>
+                        <div>
+                            <label for="faculty" class="block text-xs font-semibold text-waris-text-secondary mb-0.5">Fakultas</label>
+                            <select id="faculty" name="faculty"
+                                    class="w-full text-xs rounded-xl border-waris-border focus:border-waris-primary focus:ring-waris-primary py-2 px-3 bg-waris-surface-hover text-waris-text">
+                                <option value="">Pilih Fakultas</option>
+                                @foreach (($faculties ?? \App\Models\User::FACULTIES) as $fac)
+                                    <option value="{{ $fac }}" {{ old('faculty') === $fac ? 'selected' : '' }}>{{ $fac }}</option>
+                                @endforeach
+                            </select>
+                            <x-input-error :messages="$errors->get('faculty')" class="mt-0.5 text-[10px]" />
+                        </div>
+                        <div>
+                            <label for="study_program" class="block text-xs font-semibold text-waris-text-secondary mb-0.5">Program Studi <span class="text-waris-danger">*</span></label>
                             <input id="study_program" type="text" name="study_program" value="{{ old('study_program') }}" required
-                                   placeholder="Contoh: Farmasi, Teknik Informatika"
+                                   placeholder="Contoh: Farmasi"
                                    class="w-full text-xs rounded-xl border-waris-border focus:border-waris-primary focus:ring-waris-primary py-2 px-3 bg-waris-surface-hover text-waris-text">
                             <x-input-error :messages="$errors->get('study_program')" class="mt-0.5 text-[10px]" />
                         </div>

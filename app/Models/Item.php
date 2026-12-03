@@ -72,6 +72,14 @@ class Item extends Model
         return $this->hasMany(Report::class);
     }
 
+    /**
+     * Batasi query hanya untuk barang dari akun pengguna yang aktif (tidak ditangguhkan).
+     */
+    public function scopeFromActiveUsers($query)
+    {
+        return $query->whereHas('user', fn ($q) => $q->where('status', 'active'));
+    }
+
     public function isAvailable(): bool
     {
         return $this->status === 'available';

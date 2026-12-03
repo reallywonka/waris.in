@@ -12,6 +12,18 @@ class User extends Authenticatable
 {
     use HasFactory, Notifiable;
 
+    public const FACULTIES = [
+        'Fasilkom',
+        'Farmasi',
+        'Teknik Mesin',
+        'Ilmu Hukum',
+        'Kedokteran',
+        'Teknik Elektro',
+        'Ekonomi & Bisnis',
+        'MIPA',
+        'Lainnya',
+    ];
+
     /**
      * The attributes that are mass assignable.
      *

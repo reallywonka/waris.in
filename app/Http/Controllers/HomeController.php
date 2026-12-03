@@ -13,8 +13,9 @@ class HomeController extends Controller
      */
     public function index(Request $request)
     {
-        // Ambil 6 listing terbaru lengkap dengan relasi pemilik dan foto
-        $recentItems = Item::with(['user', 'primaryImage', 'images'])
+        // Ambil 6 listing terbaru dari pengguna aktif lengkap dengan relasi pemilik dan foto
+        $recentItems = Item::fromActiveUsers()
+            ->with(['user', 'primaryImage', 'images'])
             ->latest()
             ->take(6)
             ->get();

@@ -67,7 +67,7 @@ class AdminController extends Controller
 
         $users = $usersQuery->latest()->paginate(8, ['*'], 'users_page')->withQueryString();
 
-        $faculties = ['Fasilkom', 'Farmasi', 'Teknik Mesin', 'Ilmu Hukum', 'Kedokteran', 'Teknik Elektro', 'Ekonomi & Bisnis', 'MIPA'];
+        $faculties = User::FACULTIES;
 
         return view('admin.dashboard', compact(
             'tab',

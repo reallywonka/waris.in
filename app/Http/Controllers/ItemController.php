@@ -14,7 +14,7 @@ class ItemController extends Controller
      */
     public function index(Request $request)
     {
-        $query = Item::with(['user', 'primaryImage', 'images']);
+        $query = Item::fromActiveUsers()->with(['user', 'primaryImage', 'images']);
 
         // 1. Pencarian Teks
         if ($request->filled('search')) {
@@ -70,14 +70,14 @@ class ItemController extends Controller
 
         $items = $query->paginate(6)->withQueryString();
 
-        // Data Statistik untuk Header Katalog
-        $totalListing = Item::count();
-        $gratisCount = Item::where('mode', 'gratis')->count();
-        $hargaPasCount = Item::where('mode', 'harga_pas')->count();
-        $barterCount = Item::where('mode', 'barter')->count();
-        $fakultasCount = User::whereNotNull('faculty')->distinct('faculty')->count('faculty');
+        // Data Statistik untuk Header Katalog (khusus pengguna aktif)
+        $totalListing = Item::fromActiveUsers()->count();
+        $gratisCount = Item::fromActiveUsers()->where('mode', 'gratis')->count();
+        $hargaPasCount = Item::fromActiveUsers()->where('mode', 'harga_pas')->count();
+        $barterCount = Item::fromActiveUsers()->where('mode', 'barter')->count();
+        $fakultasCount = User::where('status', 'active')->whereNotNull('faculty')->distinct('faculty')->count('faculty');
 
-        $faculties = ['Fasilkom', 'Farmasi', 'Teknik Mesin', 'Ilmu Hukum', 'Kedokteran', 'Teknik Elektro', 'Ekonomi & Bisnis', 'MIPA'];
+        $faculties = User::FACULTIES;
 
         $categories = Item::CATEGORIES;
 
@@ -100,13 +100,18 @@ class ItemController extends Controller
     {
         $item->load(['user', 'images', 'claims']);
 
+        if ($item->user?->isSuspended() && ! auth()->user()?->isAdmin()) {
+            abort(404);
+        }
+
         // Cek apakah mahasiswa yang sedang login sudah pernah mengajukan klaim untuk barang ini
         $userClaim = auth()->check()
             ? $item->claims->firstWhere('claimant_id', auth()->id())
             : null;
 
-        // Ambil barang terkait dari kategori yang sama
-        $relatedItems = Item::with(['user', 'primaryImage', 'images'])
+        // Ambil barang terkait dari kategori yang sama (pengguna aktif)
+        $relatedItems = Item::fromActiveUsers()
+            ->with(['user', 'primaryImage', 'images'])
             ->where('id', '!=', $item->id)
             ->where('status', 'available')
             ->where('category', $item->category)
@@ -117,7 +122,8 @@ class ItemController extends Controller
         // Jika barang dalam kategori yang sama kurang dari 3, lengkapi dengan barang terbaru lainnya
         if ($relatedItems->count() < 3) {
             $excludeIds = $relatedItems->pluck('id')->push($item->id);
-            $additionalItems = Item::with(['user', 'primaryImage', 'images'])
+            $additionalItems = Item::fromActiveUsers()
+                ->with(['user', 'primaryImage', 'images'])
                 ->whereNotIn('id', $excludeIds)
                 ->where('status', 'available')
                 ->latest()
@@ -145,37 +151,13 @@ class ItemController extends Controller
      */
     public function store(Request $request)
     {
-        $validated = $request->validate([
-            'title' => ['required', 'string', 'max:255'],
-            'category' => ['required', 'string', 'max:100'],
-            'condition' => ['required', 'string', 'in:Baru (Gress),Seperti Baru,Bekas Layak Pakai,Ada Kekurangan'],
-            'description' => ['required', 'string', 'max:1000'],
-            'mode' => ['required', 'in:gratis,harga_pas,barter'],
-            'price' => ['nullable', 'required_if:mode,harga_pas', 'numeric', 'min:0'],
-            'barter_request' => ['nullable', 'required_if:mode,barter', 'string', 'max:255'],
-            'contact_info' => ['required', 'string', 'max:500'],
-            'meetup_location' => ['nullable', 'string', 'max:255'],
-            'time_handover' => ['nullable', 'string', 'max:255'],
-            'photos' => ['nullable', 'array', 'max:3'],
-            'photos.*' => ['nullable', 'image', 'mimes:jpeg,png,jpg,webp', 'max:2048'],
-        ], [
-            'title.required' => 'Judul barang wajib diisi.',
-            'category.required' => 'Pilih kategori barang.',
-            'condition.required' => 'Pilih kondisi barang.',
-            'description.required' => 'Deskripsi barang wajib diisi.',
-            'mode.required' => 'Pilih format transaksi (Gratis / Harga Pas / Barter).',
-            'price.required_if' => 'Nominal harga wajib diisi jika memilih mode Harga Pas.',
-            'barter_request.required_if' => 'Tuliskan barang yang ingin kamu tukar jika memilih mode Barter.',
-            'contact_info.required' => 'Nomor WhatsApp atau kontak yang bisa dihubungi wajib diisi.',
-            'photos.max' => 'Maksimal 3 foto yang dapat diunggah.',
-            'photos.*.image' => 'File harus berupa gambar (JPG, PNG, atau WEBP).',
-            'photos.*.max' => 'Ukuran setiap foto maksimal 2MB.',
-        ]);
+        $validated = $this->validateItemInput($request);
 
         $item = auth()->user()->items()->create([
             'title' => $validated['title'],
             'category' => $validated['category'],
             'condition' => $validated['condition'],
+            'condition_note' => $validated['condition_note'] ?? null,
             'description' => $validated['description'],
             'mode' => $validated['mode'],
             'price' => $validated['mode'] === 'harga_pas' ? $validated['price'] : null,
@@ -187,13 +169,7 @@ class ItemController extends Controller
         ]);
 
         if ($request->hasFile('photos')) {
-            foreach ($request->file('photos') as $index => $photo) {
-                $path = $photo->store('items', 'public');
-                $item->images()->create([
-                    'image_path' => $path,
-                    'is_primary' => $index === 0,
-                ]);
-            }
+            $this->storeItemPhotos($item, $request->file('photos'));
         } else {
             // Gunakan SVG default dari tema waris.in
             $item->images()->create([
@@ -242,6 +218,12 @@ class ItemController extends Controller
             abort(403, 'Kamu tidak berhak mengedit barang milik pengguna lain.');
         }
 
+        if ($item->isLocked()) {
+            return redirect()->route('items.my')
+                ->with('error', 'Barang yang sudah terkunci tidak dapat diedit lagi karena kesepakatan COD sudah disetujui.');
+        }
+
+        $item->load('images');
         $categories = Item::CATEGORIES;
         $conditions = Item::CONDITIONS;
 
@@ -257,19 +239,12 @@ class ItemController extends Controller
             abort(403, 'Kamu tidak berhak mengedit barang milik pengguna lain.');
         }
 
-        $validated = $request->validate([
-            'title' => ['required', 'string', 'max:255'],
-            'category' => ['required', 'string', 'max:100'],
-            'condition' => ['required', 'string', 'in:Baru (Gress),Seperti Baru,Bekas Layak Pakai,Ada Kekurangan'],
-            'condition_note' => ['nullable', 'string', 'max:500'],
-            'description' => ['required', 'string', 'max:1000'],
-            'mode' => ['required', 'in:gratis,harga_pas,barter'],
-            'price' => ['nullable', 'required_if:mode,harga_pas', 'numeric', 'min:0'],
-            'barter_request' => ['nullable', 'required_if:mode,barter', 'string', 'max:255'],
-            'contact_info' => ['required', 'string', 'max:500'],
-            'meetup_location' => ['nullable', 'string', 'max:255'],
-            'time_handover' => ['nullable', 'string', 'max:255'],
-        ]);
+        if ($item->isLocked()) {
+            return redirect()->route('items.my')
+                ->with('error', 'Barang yang sudah terkunci tidak dapat diedit lagi karena kesepakatan COD sudah disetujui.');
+        }
+
+        $validated = $this->validateItemInput($request);
 
         $item->update([
             'title' => $validated['title'],
@@ -285,8 +260,65 @@ class ItemController extends Controller
             'time_handover' => $validated['time_handover'] ?? null,
         ]);
 
+        if ($request->hasFile('photos')) {
+            $item->deleteStoredImages();
+            $item->images()->delete();
+            $this->storeItemPhotos($item, $request->file('photos'));
+        }
+
         return redirect()->route('items.my')
             ->with('success', 'Data barang berhasil diperbarui!');
+    }
+
+    /**
+     * Validasi input formulir barang untuk store & update.
+     */
+    private function validateItemInput(Request $request): array
+    {
+        return $request->validate([
+            'title' => ['required', 'string', 'max:255'],
+            'category' => ['required', 'string', 'max:100'],
+            'condition' => ['required', 'string', 'in:Baru (Gress),Seperti Baru,Bekas Layak Pakai,Ada Kekurangan'],
+            'condition_note' => ['nullable', 'string', 'max:500'],
+            'description' => ['required', 'string', 'max:1000'],
+            'mode' => ['required', 'in:gratis,harga_pas,barter'],
+            'price' => ['nullable', 'required_if:mode,harga_pas', 'numeric', 'min:0'],
+            'barter_request' => ['nullable', 'required_if:mode,barter', 'string', 'max:255'],
+            'contact_info' => ['required', 'string', 'max:500'],
+            'meetup_location' => ['nullable', 'string', 'max:255'],
+            'time_handover' => ['nullable', 'string', 'max:255'],
+            'photos' => ['nullable', 'array', 'max:3'],
+            'photos.*' => ['nullable', 'image', 'mimes:jpeg,png,jpg,webp', 'max:2048'],
+        ], [
+            'title.required' => 'Judul barang wajib diisi.',
+            'category.required' => 'Pilih kategori barang.',
+            'condition.required' => 'Pilih kondisi barang.',
+            'description.required' => 'Deskripsi barang wajib diisi.',
+            'mode.required' => 'Pilih format transaksi (Gratis / Harga Pas / Barter).',
+            'price.required_if' => 'Nominal harga wajib diisi jika memilih mode Harga Pas.',
+            'barter_request.required_if' => 'Tuliskan barang yang ingin kamu tukar jika memilih mode Barter.',
+            'contact_info.required' => 'Nomor WhatsApp atau kontak yang bisa dihubungi wajib diisi.',
+            'photos.max' => 'Maksimal 3 foto yang dapat diunggah.',
+            'photos.*.image' => 'File harus berupa gambar (JPG, PNG, atau WEBP).',
+            'photos.*.max' => 'Ukuran setiap foto maksimal 2MB.',
+        ]);
+    }
+
+    /**
+     * Simpan file foto barang yang diunggah ke public storage.
+     */
+    private function storeItemPhotos(Item $item, array $photos): void
+    {
+        foreach (array_values($photos) as $index => $photo) {
+            if (! $photo) {
+                continue;
+            }
+            $path = $photo->store('items', 'public');
+            $item->images()->create([
+                'image_path' => $path,
+                'is_primary' => $index === 0,
+            ]);
+        }
     }
 
     /**

@@ -70,7 +70,7 @@ class AuthenticationTest extends TestCase
         ]);
 
         $this->assertGuest();
-        $response->assertSessionHasErrors(['password' => 'Kata sandi yang Anda masukkan salah. Silakan coba lagi.']);
+        $response->assertSessionHasErrors(['password' => 'Kata sandi yang kamu masukkan salah. Silakan coba lagi.']);
     }
 
     public function test_users_can_not_authenticate_with_unregistered_email(): void

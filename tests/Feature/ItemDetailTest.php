@@ -161,4 +161,41 @@ class ItemDetailTest extends TestCase
         $this->assertDatabaseMissing('items', ['id' => $item->id]);
         Storage::disk('public')->assertMissing('items/foto-tes.jpg');
     }
+
+    public function test_owner_cannot_edit_locked_item(): void
+    {
+        $owner = User::factory()->create();
+
+        $item = Item::create([
+            'user_id' => $owner->id,
+            'title' => 'Kamera Terkunci',
+            'category' => 'Elektronik & Gadget Belajar',
+            'condition' => 'Seperti Baru',
+            'description' => 'Sudah disepakati COD.',
+            'mode' => 'harga_pas',
+            'price' => 250000,
+            'contact_info' => '08123456789',
+            'status' => 'locked',
+        ]);
+
+        $this->actingAs($owner)
+            ->get(route('items.edit', $item))
+            ->assertRedirect(route('items.my'))
+            ->assertSessionHas('error');
+
+        $this->actingAs($owner)
+            ->put(route('items.update', $item), [
+                'title' => 'Judul Diubah Paksa',
+                'category' => 'Elektronik & Gadget Belajar',
+                'condition' => 'Seperti Baru',
+                'description' => 'Sudah disepakati COD.',
+                'mode' => 'harga_pas',
+                'price' => 500000,
+                'contact_info' => '08123456789',
+            ])
+            ->assertRedirect(route('items.my'))
+            ->assertSessionHas('error');
+
+        $this->assertSame('Kamera Terkunci', $item->fresh()->title);
+    }
 }

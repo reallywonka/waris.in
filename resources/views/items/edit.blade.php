@@ -1,15 +1,15 @@
 <x-app-layout>
     <div x-data="{
-            mode: '{{ old('mode', $item->mode) }}',
-            price: '{{ old('price', $item->price) }}',
-            title: '{{ old('title', $item->title) }}',
-            category: '{{ old('category', $item->category) }}',
-            condition: '{{ old('condition', $item->condition) }}',
+            mode: @js(old('mode', $item->mode)),
+            price: @js(old('price', $item->price)),
+            title: @js(old('title', $item->title)),
+            category: @js(old('category', $item->category)),
+            condition: @js(old('condition', $item->condition)),
          }"
-         class="max-w-4xl mx-auto space-y-8 pb-16">
+         class="max-w-4xl mx-auto space-y-6 sm:space-y-8 pb-16">
 
         <!-- 1. Header Halaman -->
-        <div class="flex items-center justify-between pb-4 border-b border-waris-border">
+        <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-waris-border">
             <div>
                 <nav class="flex items-center space-x-2 text-xs font-medium text-waris-subtle mb-1">
                     <a href="{{ route('dashboard') }}" class="hover:text-waris-primary transition-colors">Beranda</a>
@@ -34,12 +34,12 @@
         </div>
 
         <!-- 2. Formulir Edit Barang -->
-        <form method="POST" action="{{ route('items.update', $item) }}" class="space-y-6">
+        <form method="POST" action="{{ route('items.update', $item) }}" enctype="multipart/form-data" class="space-y-6">
             @csrf
             @method('PUT')
 
             <!-- Bagian 1: Data Utama Barang -->
-            <div class="bg-waris-surface rounded-3xl p-6 sm:p-7 border border-waris-border shadow-2xs space-y-5">
+            <div class="bg-waris-surface rounded-3xl p-4 sm:p-6 border border-waris-border shadow-2xs space-y-5">
                 <div class="flex items-center space-x-2 text-sm font-bold text-waris-text pb-2 border-b border-waris-surface-muted">
                     <x-icon name="package" class="w-4 h-4 text-waris-primary" />
                     <span>Informasi Pokok Barang</span>
@@ -135,7 +135,7 @@
             </div>
 
             <!-- Bagian 2: Format Transaksi -->
-            <div class="bg-waris-surface rounded-3xl p-6 sm:p-7 border border-waris-border shadow-2xs space-y-5">
+            <div class="bg-waris-surface rounded-3xl p-4 sm:p-6 border border-waris-border shadow-2xs space-y-5">
                 <div class="flex items-center space-x-2 text-sm font-bold text-waris-text pb-2 border-b border-waris-surface-muted">
                     <x-icon name="tag" class="w-4 h-4 text-waris-primary" />
                     <span>Format Transaksi Mahasiswa</span>
@@ -201,8 +201,51 @@
                 </div>
             </div>
 
-            <!-- Bagian 3: Rencana Titik Temu COD Kampus -->
-            <div class="bg-waris-surface rounded-3xl p-6 sm:p-7 border border-waris-border shadow-2xs space-y-5">
+            <!-- Bagian 3: Foto Barang (Opsional) -->
+            <div class="bg-waris-surface rounded-3xl p-4 sm:p-6 border border-waris-border shadow-2xs space-y-4">
+                <div class="flex items-center space-x-2 text-sm font-bold text-waris-text pb-2 border-b border-waris-surface-muted">
+                    <x-icon name="image" class="w-4 h-4 text-waris-primary" />
+                    <span>Foto Barang (Opsional &mdash; Ganti Foto)</span>
+                </div>
+
+                @if ($item->images->isNotEmpty())
+                    <div>
+                        <p class="text-[11px] font-semibold text-waris-subtle mb-2">Foto terpasang saat ini:</p>
+                        <div class="flex flex-wrap gap-2.5">
+                            @foreach ($item->images as $img)
+                                <img src="{{ $img->url }}"
+                                     alt="{{ $item->title }}"
+                                     onerror="this.onerror=null; this.src='{{ asset('images/placeholders/default.svg') }}';"
+                                     class="w-16 h-16 sm:w-20 sm:h-20 rounded-xl object-cover border border-waris-border bg-waris-surface-muted">
+                            @endforeach
+                        </div>
+                    </div>
+                @endif
+
+                <div>
+                    <label for="photos" class="block text-xs font-bold text-waris-text-secondary mb-1">
+                        Unggah Foto Baru untuk Mengganti Semua Foto Lama
+                    </label>
+                    <input type="file"
+                           id="photos"
+                           name="photos[]"
+                           multiple
+                           accept="image/jpeg,image/png,image/webp"
+                           class="block w-full text-xs text-waris-muted file:mr-3 file:py-2 file:px-3.5 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-waris-primary-soft file:text-waris-primary hover:file:bg-waris-primary-border/40 border border-waris-border rounded-xl p-1.5 bg-waris-surface-hover cursor-pointer">
+                    <p class="text-[11px] text-waris-faint mt-1.5">
+                        Biarkan kosong jika tidak ingin mengganti foto. Maksimal 3 file (JPG, PNG, WEBP, masing-masing maks 2MB).
+                    </p>
+                    @error('photos')
+                        <p class="text-[11px] text-waris-danger mt-1 font-medium">{{ $message }}</p>
+                    @enderror
+                    @error('photos.*')
+                        <p class="text-[11px] text-waris-danger mt-1 font-medium">{{ $message }}</p>
+                    @enderror
+                </div>
+            </div>
+
+            <!-- Bagian 4: Rencana Titik Temu COD Kampus -->
+            <div class="bg-waris-surface rounded-3xl p-4 sm:p-6 border border-waris-border shadow-2xs space-y-5">
                 <div class="flex items-center space-x-2 text-sm font-bold text-waris-text pb-2 border-b border-waris-surface-muted">
                     <x-icon name="map-pin" class="w-4 h-4 text-waris-primary" />
                     <span>Rencana Ketemuan &amp; Kontak COD Kampus</span>
@@ -251,7 +294,7 @@
             </div>
 
             <!-- Tombol Simpan -->
-            <div class="flex items-center justify-end space-x-3 pt-2">
+            <div class="flex flex-wrap items-center justify-end gap-3 pt-2">
                 <a href="{{ route('items.my') }}" 
                    class="px-5 py-3 rounded-2xl border border-waris-border-strong text-xs font-bold text-waris-text-secondary hover:bg-waris-surface-muted transition-colors">
                     Batal

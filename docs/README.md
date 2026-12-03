@@ -1,34 +1,64 @@
-# 📚 waris.in — Dokumentasi Resmi Proyek
+# waris.in — Pusat Dokumentasi Resmi Proyek
 
-Selamat datang di pusat dokumentasi resmi **waris.in** (Platform Tukar & Hibah Barang Mahasiswa Kampus). Proyek ini dibangun menggunakan **Laravel 13**, **Tailwind CSS**, **Alpine.js**, dan **MySQL** untuk memenuhi tugas besar mata kuliah **Pemrograman Web II (Semester 7)**.
+Selamat datang di pusat dokumentasi **waris.in** (*Platform Sharing & Tukar Barang Kampus*). Aplikasi web ini dibangun menggunakan **Laravel 13**, **Tailwind CSS**, **Alpine.js**, dan **MySQL** untuk memfasilitasi mahasiswa saling berbagi gratis, menjual dengan harga pas, maupun menukar (barter) barang perkuliahan secara langsung (COD) di area kampus.
+
+Dokumen di dalam direktori `docs/` dibagi menjadi dua kelompok utama: **Dokumentasi Teknis Final (*As-Built*)** yang mencerminkan kondisi source code aktual, serta **Dokumen Perencanaan Awal** sebagai arsip riwayat perancangan proyek.
 
 ---
 
-## 📌 Dokumen Utama
+## Daftar Dokumen
 
-| Dokumen | Deskripsi | Tautan File |
+### 1. Dokumentasi Final (*As-Built* — Kondisi Kode Saat Ini)
+
+| Dokumen | Cakupan Pembahasan | Tautan |
 | :--- | :--- | :--- |
-| **Product Requirement Document (PRD)** | Spesifikasi lengkap platform, 2 aktor (Mahasiswa & Admin), 11 kebutuhan fungsional (FR-01 s/d FR-11), batasan MVP 1 minggu, skema basis data, dan aturan interaksi. | [`docs/PRD.md`](./PRD.md) |
-| **Technical Implementation Plan** | Rincian arsitektur teknis, daftar 12 task dengan spesifikasi file (Create/Modify), interfaces/kontrak controller, skenario uji, serta alur pengerjaan modular per developer. | [`docs/IMPLEMENTATION_PLAN.md`](./IMPLEMENTATION_PLAN.md) |
-| **Sprint Roadmap & Work Breakdown** | Roadmap 3 Sprint (1 minggu pengerjaan menuju demo ke dosen), pembagian RACI tim (Fajar Maulana, Arsha, Gebrian), pemetaan skills terpasang, dan checklist progres harian. | [`docs/SPRINT.md`](./SPRINT.md) |
+| **Project README (Root)** | Ringkasan produk, tech stack, prasyarat sistem, instalasi lokal cepat, dan perintah pengujian. | [`../README.md`](../README.md) |
+| **Arsitektur & Desain Sistem** | Arsitektur aplikasi MVC + SSR Blade/Alpine, diagram alur transaksi & ERD database, rincian seluruh tabel migrasi, engine *Atomic Auto-Lock*, desain keamanan/isolasi data, serta sistem token CSS `--waris-*`. | [`./ARCHITECTURE.md`](./ARCHITECTURE.md) |
+| **Referensi Source Code & Struktur Proyek** | Pohon direktori lengkap seluruh kode, daftar lengkap route (`web.php` & `auth.php`), spesifikasi method pada setiap Controller, Model, Middleware, Form Request, Seeder, Blade Views/Components, dan Test Suite. | [`./SOURCE_CODE.md`](./SOURCE_CODE.md) |
+| **Konfigurasi, Environment & Deployment AWS EC2** | Penjelasan seluruh variabel `.env`, pengelolaan 3 akun admin via `AdminSeeder`, persiapan server produksi, dan langkah demi langkah deploy ke **AWS EC2 Free Tier** (Ubuntu 24.04 + Nginx + PHP 8.3/8.4-FPM + MySQL 8 + SSL). | [`./DEPLOYMENT.md`](./DEPLOYMENT.md) |
+
+### 2. Dokumen Perencanaan Awal (Arsip Pengembangan)
+
+| Dokumen | Deskripsi | Tautan |
+| :--- | :--- | :--- |
+| **Product Requirement Document (PRD)** | Spesifikasi awal platform, 2 aktor (Mahasiswa & Admin), 11 kebutuhan fungsional (`FR-01` s.d. `FR-11`), serta batasan MVP. | [`./PRD.md`](./PRD.md) |
+| **Technical Implementation Plan** | Rencana implementasi teknis per task sebelum pengembangan berjalan. *(Catatan: beberapa nama komponen rancangan awal seperti `ItemPolicy` pada implementasi final disederhanakan ke proteksi langsung di Controller & Middleware, selengkapnya lihat `SOURCE_CODE.md`)*. | [`./IMPLEMENTATION_PLAN.md`](./IMPLEMENTATION_PLAN.md) |
+| **Sprint Roadmap & Work Breakdown** | Roadmap 3 Sprint, pembagian RACI tim pengembang, dan daftar checklist Task 1 s.d. 12. | [`./SPRINT.md`](./SPRINT.md) |
 
 ---
 
-## 👥 Tim Pengembang & Pembagian Tugas (Mapping Peran)
+## Ringkasan Aktor & Alur Bisnis Utama
 
-Sesuai pembagian peran pada standar proyek referensi:
+Sistem memiliki **2 aktor** dengan pemisahan hak akses berbasis kolom `users.role` (`mahasiswa` | `admin`):
 
-| Anggota Tim | Mapping Peran Acuan | Posisi & Peran Utama | Tanggung Jawab Utama |
+1. **Mahasiswa (`role = mahasiswa`)**
+   * Mendaftar dengan email pribadi + data akademik kampus (`nim`, `study_program`, `semester`, serta opsional `faculty`).
+   * Masuk (*login*) menggunakan **Email atau NIM**.
+   * Berperan ganda sebagai pemilik barang sekaligus peminat barang mahasiswa lain:
+     * **Pasang Barang (`/pasang-barang`)**: Memilih mode `gratis`, `harga_pas`, atau `barter`, mengunggah maksimal 3 foto (maks 2 MB/file), dan menentukan rencana lokasi/waktu COD serta kontak.
+     * **Jelajahi & Ajukan Klaim (`/jelajahi`, `/barang/{item}`)**: Mencari dan memfilter barang aktif, lalu mengirim pengajuan klaim atau deskripsi barang barter.
+     * **Persetujuan Atomik (`/pengajuan-masuk`)**: Memilih satu pengajuan untuk disetujui; barang otomatis berstatus `locked`, pengajuan lain berstatus `pending` otomatis menjadi `rejected`, dan kontak WhatsApp kedua pihak terbuka di `/pengajuan-masuk` serta `/pengajuan-saya`.
+     * **Manajemen Barang & Profil (`/barang-saya`, `/profile`)**: Mengedit rincian/foto barang selama masih `available`, menghapus barang (baik `available` maupun `locked`), memperbarui profil/password, atau menghapus akun beserta file foto terkait.
+
+2. **Admin Kampus (`role = admin`)**
+   * Tidak dibuat melalui halaman registrasi publik; seluruh akun admin didefinisikan melalui konfigurasi `config/waris.php` + `.env` (`ADMIN_1_*` s.d. `ADMIN_3_*`) dan disinkronkan melalui `AdminSeeder`.
+   * Memiliki seluruh akses navigasi biasa ditambah akses khusus **Portal Moderasi Admin (`/admin`)** yang diproteksi middleware `admin` (`EnsureAdmin`).
+   * Dapat menghapus paksa listing pelanggar aturan (`DELETE /admin/barang/{item}`) dan menangguhkan (`suspend`) atau memulihkan (`activate`) akun mahasiswa beserta alasannya.
+
+---
+
+## Tim Pengembang
+
+| Anggota Tim | Mapping Peran Acuan | Posisi & Peran Utama | Fokus Tanggung Jawab |
 | :--- | :--- | :--- | :--- |
-| **Fajar Maulana** | *Revan* | **Lead Project & Backend Engineer** | Arsitektur skema database & migrasi, core controllers, logic approval & auto-lock atomik, auth customization, dan modul admin moderasi. |
-| **Arsha** | *Aufa* | **Full-Stack & Frontend UI Engineer** | Blade views, desain Tailwind CSS bertema hijau kampus, dynamic modal input, formulir bersyarat (conditional price), katalog, detail barang, dan interaktivitas user. |
-| **Gebrian** | *Egi* | **Project Manager & QA Engineer** | Sprint tracking, backlog grooming, penyusunan test case, verifikasi UAT end-to-end, seeding data demo realistis, dan dokumentasi release. |
+| **Fajar Maulana** | *Revan* | **Lead Project & Backend Engineer** | Skema database & migrasi, core controllers, logika approval & auto-lock atomik, middleware auth/admin/suspend, serta seeder. |
+| **Arsha** | *Aufa* | **Full-Stack & Frontend UI Engineer** | Blade views & reusable components, desain CSS token `--waris-*`, formulir bersyarat Alpine.js, galeri foto, serta tata letak responsif mobile-desktop. |
+| **Gebrian** | *Egi* | **Project Manager & QA Engineer** | Pelacakan sprint, penyusunan test case PHPUnit, verifikasi end-to-end, seeder demo realistis, dan dokumentasi rilis. |
 
 ---
 
-## 🤖 Aturan Wajib untuk AI Agent (AI Agent Guidelines)
+## Konvensi Pengembangan Repositori
 
-Seluruh AI coding assistant / agent yang berkontribusi pada repositori ini **wajib membaca dan mematuhi** isi dokumen dalam folder `docs/` ini sebelum membuat kode atau merancang perubahan fitur:
-1. **Branch Hygiene:** Selalu pastikan bekerja di branch fitur / branch pengembang (misalnya `dev-arsha`) sebelum melakukan eksekusi kode.
-2. **Modular Architecture:** Pisahkan controller, form request, dan view per modul agar pengerjaan bersama 3 anggota tim tidak menimbulkan benturan (*merge conflict*).
-3. **Strict Non-Scope:** Patuhi batasan MVP pada PRD — jangan menambahkan payment gateway, in-app chat, atau multi-step COD yang memakan waktu sebelum fitur inti (FR-01 s/d FR-11) selesai teruji secara penuh.
+1. **Jangan commit data sensitif maupun artefak build lokal:** File `.env`, `/vendor`, `/node_modules`, `/public/build`, dan `/public/storage` tercantum di `.gitignore`. Pastikan file `.env` produksi dibuat terpisah di server.
+2. **Isolasi Seeder Demo vs Produksi:** Gunakan `php artisan db:seed --class=AdminSeeder --force` untuk environment live agar akun dan barang dummy di `DatabaseSeeder.php` tidak ikut masuk ke database produksi.
+3. **Verifikasi Sebelum Rilis:** Setiap perubahan logika wajib disertai pengecekan `php artisan test`, `php artisan view:cache && php artisan view:clear`, serta `npm run build`.

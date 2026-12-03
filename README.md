@@ -1,58 +1,171 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# waris.in — Platform Sharing & Tukar Barang Kampus
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Platform web berbasis **Laravel 13**, **Tailwind CSS**, **Alpine.js**, dan **MySQL** untuk memudahkan mahasiswa dalam satu kampus saling membagikan gratis, menjual dengan harga pas, atau menukar (barter) perlengkapan kuliah yang sudah tidak terpakai — mulai dari buku ajar, modul, alat praktikum, hingga perlengkapan kos — dengan transaksi COD langsung di lingkungan kampus.
 
-## About Laravel
+---
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Fitur Utama
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+### 1. Tiga Mode Transaksi Mahasiswa
+* **Gratis (`gratis`)** — Membagikan barang kuliah secara cuma-cuma kepada teman kampus yang membutuhkan (`price = null`).
+* **Harga Pas (`harga_pas`)** — Menjual barang dengan harga pasti tanpa sistem tawar-menawar di platform (`price > 0`, bayar langsung saat COD).
+* **Barter (`barter`)** — Menukar barang dengan spesifikasi barang penukar yang diinginkan pemilik (`barter_request`).
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+### 2. Alur Klaim & Atomic Auto-Lock
+* Mahasiswa dapat mengajukan klaim atau tawaran barter pada barang berstatus `available` milik mahasiswa lain.
+* Saat pemilik menyetujui (**Approve**) salah satu pengajuan, sistem mengeksekusi transaksi database atomik (`DB::transaction()` + `Item::lockForUpdate()`):
+  1. Status barang dikunci menjadi `locked`.
+  2. Pengajuan terpilih diubah menjadi `approved`.
+  3. Seluruh pengajuan `pending` lainnya untuk barang yang sama otomatis berubah menjadi `rejected`.
+* Kontak WhatsApp kedua pihak baru terbuka setelah pengajuan disetujui (`approved`) untuk koordinasi COD di kampus.
 
-## Learning Laravel
+### 3. Katalog Multi-Filter & Dashboard Interaktif
+* Pencarian kata kunci (`title`, `description`, `barter_request`, `category`) serta filter berdasarkan **Mode**, **Kategori**, **Kondisi**, **Fakultas**, status **Tersedia Saja**, dan pengurutan harga/terbaru.
+* Live preview kartu katalog saat memasang barang (`items/create`), lengkap dengan unggah hingga 3 foto (maksimal 2 MB/foto).
+* Antarmuka responsif untuk desktop, tablet, dan perangkat mobile menggunakan CSS design tokens terpusat (`--waris-*`).
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+### 4. Autentikasi Kampus & Portal Moderasi Admin
+* Registrasi khusus mahasiswa (NIM, Fakultas, Program Studi, Semester, Email pribadi) dan login fleksibel menggunakan **Email atau NIM**.
+* Middleware `EnsureNotSuspended` otomatis mengeluarkan dan memblokir akun berstatus `suspended`, serta `Item::scopeFromActiveUsers()` menyembunyikan barang milik akun yang ditangguhkan dari Beranda dan Katalog.
+* Portal Admin (`/admin`) dengan middleware `EnsureAdmin` untuk memantau statistik, menghapus paksa listing pelanggar, serta menangguhkan/mengaktifkan akun mahasiswa.
+* Manajemen 3 akun admin melalui `config/waris.php`, `.env`, dan `AdminSeeder`.
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+---
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+## Tech Stack
 
-## Agentic Development
+| Lapisan | Teknologi | Versi (sesuai `composer.json` & `package.json`) |
+| :--- | :--- | :--- |
+| **Backend & Framework** | PHP, Laravel Framework | PHP `^8.3`, Laravel `^13.17` |
+| **Auth Scaffolding** | Laravel Breeze, Socialite *(terpasang)* | Breeze `^2.4`, Socialite `^5.33` |
+| **Frontend & Styling** | Blade Templates, Tailwind CSS, `@tailwindcss/forms`, `@tailwindcss/vite`, Alpine.js | Tailwind `^3.1.0` / Vite plugin `^4.0.0`, Alpine.js `^3.4.2` |
+| **Asset Bundler** | Vite, `laravel-vite-plugin` | Vite `^8.0.0`, Plugin `^3.1` |
+| **Database** | MySQL 8 / MariaDB *(produksi & lokal)*, SQLite `:memory:` *(testing)* | — |
+| **Testing & Code Quality** | PHPUnit, Laravel Pint, Mockery | PHPUnit `^12.5.12`, Pint `^1.27` |
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+---
 
-```bash
-composer require laravel/boost --dev
+## Prasyarat Sistem
 
-php artisan boost:install
+* **PHP `>= 8.3`** beserta ekstensi standar Laravel (`pdo_mysql` / `pdo_sqlite`, `mbstring`, `openssl`, `xml`, `ctype`, `curl`, `zip`, `bcmath`, `fileinfo`, `gd`).
+* **Composer `2.x`**
+* **Node.js `>= 20 LTS`** & **npm**
+* **MySQL `8.x`** / **MariaDB** (atau Laragon di Windows)
+
+---
+
+## Instalasi & Menjalankan Secara Lokal
+
+1. **Clone repositori & masuk ke direktori proyek**
+   ```bash
+   git clone <url-repositori> waris_in
+   cd waris_in
+   ```
+
+2. **Install dependensi PHP & JavaScript**
+   ```bash
+   composer install
+   npm install
+   ```
+
+3. **Siapkan file environment (`.env`)**
+   ```bash
+   cp .env.example .env
+   php artisan key:generate
+   ```
+   Sesuaikan konfigurasi penting di `.env`:
+   * Database MySQL (`DB_CONNECTION=mysql`, `DB_DATABASE=waris_in`, `DB_USERNAME=root`, `DB_PASSWORD=...`)
+   * Lokalisasi (`APP_NAME="waris.in"`, `APP_LOCALE=id`, `APP_FAKER_LOCALE=id_ID`, `APP_URL=http://localhost:8000`)
+   * Kredensial 3 akun admin (`ADMIN_1_EMAIL` / `ADMIN_1_PASSWORD` s.d. `ADMIN_3_EMAIL` / `ADMIN_3_PASSWORD`)
+
+4. **Jalankan migrasi, seeder, dan storage link**
+   * Untuk lingkungan **pengembangan / demo lokal** (berisi 3 akun admin + akun mahasiswa & barang contoh):
+     ```bash
+     php artisan migrate:fresh --seed
+     ```
+   * Untuk lingkungan **bersih / produksi** (hanya membuat 3 akun admin dari `.env` tanpa data dummy):
+     ```bash
+     php artisan migrate --force
+     php artisan db:seed --class=AdminSeeder --force
+     ```
+   * Buat symlink publik untuk foto barang yang diunggah:
+     ```bash
+     php artisan storage:link
+     ```
+
+5. **Build asset frontend & jalankan aplikasi**
+   ```bash
+   npm run build
+   php artisan serve
+   ```
+   Akses aplikasi di `http://localhost:8000` (atau `http://waris_in.test` jika menggunakan virtual host Laragon). Untuk mode development Vite hot-reload, gunakan `npm run dev` di terminal terpisah.
+
+---
+
+## Pengujian & Linting
+
+* **Menjalankan seluruh test suite (PHPUnit dengan SQLite `:memory:` sesuai `phpunit.xml`):**
+  ```bash
+  php artisan test
+  ```
+* **Cek format kode PHP (Laravel Pint):**
+  ```bash
+  ./vendor/bin/pint --test
+  ```
+* **Verifikasi kompilasi template Blade:**
+  ```bash
+  php artisan view:cache
+  php artisan view:clear
+  ```
+
+---
+
+## Struktur Ringkas Direktori
+
+```text
+waris_in/
+├── app/
+│   ├── Http/
+│   │   ├── Controllers/         # HomeController, ItemController, ClaimController, AdminController, ProfileController, Auth/*
+│   │   ├── Middleware/          # EnsureAdmin, EnsureNotSuspended
+│   │   └── Requests/            # LoginRequest, ProfileUpdateRequest
+│   ├── Models/                  # User, Item, ItemImage, Claim, Rating, Report
+│   ├── Providers/               # AppServiceProvider
+│   └── View/Components/         # AppLayout, GuestLayout
+├── bootstrap/                   # Konfigurasi middleware & provider Laravel 13 (app.php, providers.php)
+├── config/                      # Konfigurasi Laravel + waris.php (konfigurasi 3 admin)
+├── database/
+│   ├── factories/               # UserFactory
+│   ├── migrations/              # 9 file migrasi skema basis data
+│   └── seeders/                 # AdminSeeder & DatabaseSeeder
+├── docs/                        # Dokumentasi lengkap proyek (arsitektur, source code, deployment, PRD, sprint)
+├── public/                      # Entrypoint publik, manifest PWA, logo & ilustrasi SVG, symlink storage
+├── resources/
+│   ├── css/                     # Variabel tema --waris-* (Single Source of Truth)
+│   ├── js/                      # Inisialisasi Alpine.js
+│   └── views/                   # Template Blade (admin, auth, claims, components, items, layouts, profile, dashboard)
+├── routes/                      # web.php & auth.php
+└── tests/                       # Feature & Unit tests PHPUnit
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+---
 
-## Contributing
+## Navigasi Dokumentasi Lengkap
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+Seluruh dokumentasi teknis dan produk tersedia di folder [`docs/`](./docs/README.md):
 
-## Code of Conduct
+| Dokumen | Isi Utama | Tautan |
+| :--- | :--- | :--- |
+| **Pusat Dokumentasi (Index)** | Ringkasan proyek, tim, peran aktor, dan panduan navigasi seluruh dokumen | [`docs/README.md`](./docs/README.md) |
+| **Arsitektur & Skema Sistem** | Arsitektur aplikasi, ERD & skema database, mekanisme Atomic Lock, keamanan, dan design system | [`docs/ARCHITECTURE.md`](./docs/ARCHITECTURE.md) |
+| **Referensi Source Code & Struktur** | Pohon file lengkap, daftar seluruh route, spesifikasi model/controller/middleware/view, dan test suite | [`docs/SOURCE_CODE.md`](./docs/SOURCE_CODE.md) |
+| **Konfigurasi & Panduan Deploy AWS EC2** | Environment variables, manajemen akun admin seeder, dan runbook deploy produksi di AWS EC2 Free Tier | [`docs/DEPLOYMENT.md`](./docs/DEPLOYMENT.md) |
+| **Product Requirement Document** | Spesifikasi kebutuhan awal & batasan MVP (FR-01 s.d. FR-11) | [`docs/PRD.md`](./docs/PRD.md) |
+| **Technical Implementation Plan** | Rencana implementasi teknis awal sebelum pengembangan | [`docs/IMPLEMENTATION_PLAN.md`](./docs/IMPLEMENTATION_PLAN.md) |
+| **Sprint Roadmap & Checklist** | Pembagian RACI tim dan riwayat progres 3 Sprint (Task 1 s.d. 12) | [`docs/SPRINT.md`](./docs/SPRINT.md) |
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+---
 
-## Security Vulnerabilities
+## Lisensi
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+Proyek ini dikembangkan berbasis framework Laravel yang dirilis di bawah lisensi [MIT License](https://opensource.org/licenses/MIT).

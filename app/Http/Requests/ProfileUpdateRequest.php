@@ -26,6 +26,11 @@ class ProfileUpdateRequest extends FormRequest
                 'max:255',
                 Rule::unique(User::class)->ignore($this->user()->id),
             ],
+            'faculty' => ['nullable', 'string', 'max:100'],
+            'study_program' => ['nullable', 'string', 'max:100'],
+            'semester' => ['nullable', 'integer', 'min:1', 'max:14'],
+            'batch' => ['nullable', 'string', 'max:10'],
+            'phone' => ['nullable', 'string', 'max:30'],
         ];
     }
 }

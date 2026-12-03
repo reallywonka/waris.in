@@ -142,4 +142,33 @@ class AdminModerationTest extends TestCase
         $response->assertSessionHas('error');
         $this->assertFalse($anotherAdmin->fresh()->isSuspended());
     }
+
+    public function test_suspended_users_items_are_hidden_from_catalog_and_cannot_be_claimed(): void
+    {
+        $otherStudent = User::factory()->create([
+            'role' => 'mahasiswa',
+            'status' => 'active',
+        ]);
+
+        $this->student->update([
+            'status' => 'suspended',
+            'suspend_reason' => 'Pelanggaran aturan kampus.',
+        ]);
+
+        // Katalog & beranda tidak menampilkan barang milik akun yang ditangguhkan
+        $this->get(route('home'))->assertDontSee($this->item->title);
+        $this->get(route('items.index'))->assertDontSee($this->item->title);
+
+        // Mahasiswa lain tidak dapat membuka detail barang ataupun mengajukan klaim
+        $this->actingAs($otherStudent)->get(route('items.show', $this->item))->assertNotFound();
+        $this->actingAs($otherStudent)->post(route('claims.store', $this->item), [
+            'contact_info' => '08123456789',
+            'message' => 'Mencoba klaim barang akun suspended.',
+        ])->assertSessionHas('error');
+
+        $this->assertDatabaseMissing('claims', [
+            'item_id' => $this->item->id,
+            'claimant_id' => $otherStudent->id,
+        ]);
+    }
 }

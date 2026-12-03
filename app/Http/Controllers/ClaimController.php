@@ -19,7 +19,11 @@ class ClaimController extends Controller
             return back()->with('error', 'Kamu tidak bisa mengajukan klaim untuk barang milik sendiri.');
         }
 
-        // 2. Validasi Ketersediaan: Barang harus berstatus 'available'
+        // 2. Validasi Pemilik Aktif & Ketersediaan: Pemilik harus aktif dan barang berstatus 'available'
+        if ($item->user?->isSuspended()) {
+            return back()->with('error', 'Maaf, barang ini sedang tidak tersedia karena akun pemiliknya sedang ditangguhkan.');
+        }
+
         if ($item->status !== 'available') {
             return back()->with('error', 'Maaf, barang ini sudah tidak tersedia atau telah terkunci.');
         }

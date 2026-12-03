@@ -111,15 +111,23 @@
                              :class="isOpen ? 'block' : 'hidden group-hover:block'">
                             
                             <div class="bg-waris-surface rounded-2xl shadow-xl border border-waris-border py-2 divide-y divide-waris-surface-muted">
-                                <!-- Ringkasan Info Mahasiswa -->
+                                <!-- Ringkasan Info Akun -->
                                 <div class="px-4 py-3 bg-waris-surface-hover">
-                                    <p class="text-[10px] uppercase font-bold text-waris-faint tracking-wider">Akun Mahasiswa</p>
+                                    <p class="text-[10px] uppercase font-bold text-waris-faint tracking-wider">
+                                        {{ Auth::user()->isAdmin() ? 'Akun Admin Kampus' : 'Akun Mahasiswa' }}
+                                    </p>
                                     <p class="text-xs font-bold text-waris-text truncate mt-0.5">{{ Auth::user()->name }}</p>
                                     <p class="text-[11px] text-waris-subtle truncate">{{ Auth::user()->email }}</p>
                                     <div class="flex flex-wrap gap-1 mt-2">
-                                        <span class="inline-flex items-center text-[10px] font-bold text-waris-primary bg-waris-primary-soft px-2 py-0.5 rounded-md border border-waris-primary-border">
-                                            {{ Auth::user()->study_program ?? 'Program Studi' }} &bull; Smt {{ Auth::user()->semester ?? 1 }}
-                                        </span>
+                                        @if (Auth::user()->isAdmin())
+                                            <span class="inline-flex items-center text-[10px] font-bold text-waris-accent-text bg-waris-accent-soft px-2 py-0.5 rounded-md border border-waris-accent-border">
+                                                Administrator Platform
+                                            </span>
+                                        @else
+                                            <span class="inline-flex items-center text-[10px] font-bold text-waris-primary bg-waris-primary-soft px-2 py-0.5 rounded-md border border-waris-primary-border">
+                                                {{ Auth::user()->study_program ?? 'Program Studi' }} &bull; Smt {{ Auth::user()->semester ?? 1 }}
+                                            </span>
+                                        @endif
                                         @if(Auth::user()->nim)
                                             <span class="inline-flex items-center text-[10px] font-semibold text-waris-muted bg-waris-surface-muted px-2 py-0.5 rounded-md">
                                                 NIM: {{ Auth::user()->nim }}

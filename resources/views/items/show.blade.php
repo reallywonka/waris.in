@@ -239,7 +239,7 @@
                                 <x-icon name="user-check" class="w-4 h-4 text-waris-primary-muted shrink-0" />
                             </div>
                             <span class="text-xs text-waris-subtle block truncate mt-0.5">
-                                {{ $item->user->faculty ?? 'Mahasiswa Kampus' }} &bull; Angkatan {{ $item->user->batch ?? 'Aktif' }}
+                                {{ $item->user->faculty ?? $item->user->study_program ?? 'Mahasiswa Kampus' }} &bull; Angkatan {{ $item->user->batch ?? 'Aktif' }}
                             </span>
                         </div>
                     </div>

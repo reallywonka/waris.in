@@ -151,10 +151,12 @@
                                    class="px-3 py-1.5 bg-waris-surface-muted hover:bg-waris-border text-waris-text-secondary rounded-xl text-xs font-bold transition-colors">
                                     Lihat
                                 </a>
-                                <a href="{{ route('items.edit', $item) }}" 
-                                   class="px-3 py-1.5 bg-waris-surface-muted hover:bg-waris-primary-soft hover:text-waris-primary text-waris-text-secondary rounded-xl text-xs font-bold transition-colors">
-                                    Edit
-                                </a>
+                                @if (! $item->isLocked())
+                                    <a href="{{ route('items.edit', $item) }}" 
+                                       class="px-3 py-1.5 bg-waris-surface-muted hover:bg-waris-primary-soft hover:text-waris-primary text-waris-text-secondary rounded-xl text-xs font-bold transition-colors">
+                                        Edit
+                                    </a>
+                                @endif
                             </div>
 
                             <div class="flex flex-wrap items-center gap-2">
