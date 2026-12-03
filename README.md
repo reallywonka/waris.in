@@ -150,22 +150,6 @@ waris_in/
 
 ---
 
-## Navigasi Dokumentasi Lengkap
-
-Seluruh dokumentasi teknis dan produk tersedia di folder [`docs/`](./docs/README.md):
-
-| Dokumen | Isi Utama | Tautan |
-| :--- | :--- | :--- |
-| **Pusat Dokumentasi (Index)** | Ringkasan proyek, tim, peran aktor, dan panduan navigasi seluruh dokumen | [`docs/README.md`](./docs/README.md) |
-| **Arsitektur & Skema Sistem** | Arsitektur aplikasi, ERD & skema database, mekanisme Atomic Lock, keamanan, dan design system | [`docs/ARCHITECTURE.md`](./docs/ARCHITECTURE.md) |
-| **Referensi Source Code & Struktur** | Pohon file lengkap, daftar seluruh route, spesifikasi model/controller/middleware/view, dan test suite | [`docs/SOURCE_CODE.md`](./docs/SOURCE_CODE.md) |
-| **Konfigurasi & Panduan Deploy AWS EC2** | Environment variables, manajemen akun admin seeder, dan runbook deploy produksi di AWS EC2 Free Tier | [`docs/DEPLOYMENT.md`](./docs/DEPLOYMENT.md) |
-| **Product Requirement Document** | Spesifikasi kebutuhan awal & batasan MVP (FR-01 s.d. FR-11) | [`docs/PRD.md`](./docs/PRD.md) |
-| **Technical Implementation Plan** | Rencana implementasi teknis awal sebelum pengembangan | [`docs/IMPLEMENTATION_PLAN.md`](./docs/IMPLEMENTATION_PLAN.md) |
-| **Sprint Roadmap & Checklist** | Pembagian RACI tim dan riwayat progres 3 Sprint (Task 1 s.d. 12) | [`docs/SPRINT.md`](./docs/SPRINT.md) |
-
----
-
 ## Lisensi
 
 Proyek ini dikembangkan berbasis framework Laravel yang dirilis di bawah lisensi [MIT License](https://opensource.org/licenses/MIT).
