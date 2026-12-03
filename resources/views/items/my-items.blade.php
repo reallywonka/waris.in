@@ -17,14 +17,14 @@
                 </p>
             </div>
 
-            <div class="flex items-center space-x-2.5">
+            <div class="flex flex-wrap items-center gap-2.5 w-full md:w-auto">
                 <a href="{{ route('claims.incoming') }}" 
-                   class="inline-flex items-center space-x-1.5 px-4 py-2.5 bg-waris-surface border border-waris-border hover:border-waris-primary-border text-waris-text-secondary hover:text-waris-primary rounded-xl text-xs font-bold transition-colors shadow-2xs">
+                   class="flex-1 sm:flex-none justify-center inline-flex items-center space-x-1.5 px-4 py-2.5 bg-waris-surface border border-waris-border hover:border-waris-primary-border text-waris-text-secondary hover:text-waris-primary rounded-xl text-xs font-bold transition-colors shadow-2xs">
                     <x-icon name="inbox" class="w-4 h-4 text-waris-primary-muted" />
                     <span>Semua Pengajuan Masuk</span>
                 </a>
                 <a href="{{ route('items.create') }}" 
-                   class="inline-flex items-center space-x-1.5 px-4 py-2.5 bg-waris-accent hover:bg-waris-accent-hover text-white rounded-xl text-xs font-bold transition-colors shadow-2xs">
+                   class="flex-1 sm:flex-none justify-center inline-flex items-center space-x-1.5 px-4 py-2.5 bg-waris-accent hover:bg-waris-accent-hover text-white rounded-xl text-xs font-bold transition-colors shadow-2xs">
                     <x-icon name="plus" class="w-4 h-4" />
                     <span>Pasang Barang Baru</span>
                 </a>
@@ -32,50 +32,50 @@
         </div>
 
         <!-- 2. Ringkasan Statistik Barang -->
-        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
-            <div class="bg-waris-surface p-5 rounded-3xl border border-waris-border shadow-2xs flex items-center justify-between">
-                <div>
-                    <span class="text-[10px] font-bold text-waris-faint uppercase tracking-wider block">Total Terpasang</span>
-                    <span class="text-2xl font-bold text-waris-text block mt-1">{{ $totalItems }}</span>
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+            <div class="bg-waris-surface p-3.5 sm:p-5 rounded-2xl sm:rounded-3xl border border-waris-border shadow-2xs flex items-center justify-between gap-2">
+                <div class="min-w-0">
+                    <span class="text-[10px] font-bold text-waris-faint uppercase tracking-wider block truncate">Total Terpasang</span>
+                    <span class="text-xl sm:text-2xl font-bold text-waris-text block mt-1">{{ $totalItems }}</span>
                 </div>
-                <div class="w-10 h-10 rounded-2xl bg-waris-primary-soft text-waris-primary flex items-center justify-center border border-waris-primary-border">
-                    <x-icon name="package" class="w-5 h-5" />
-                </div>
-            </div>
-
-            <div class="bg-waris-surface p-5 rounded-3xl border border-waris-border shadow-2xs flex items-center justify-between">
-                <div>
-                    <span class="text-[10px] font-bold text-waris-faint uppercase tracking-wider block">Barang Tersedia</span>
-                    <span class="text-2xl font-bold text-waris-primary-muted block mt-1">{{ $availableItems }}</span>
-                </div>
-                <div class="w-10 h-10 rounded-2xl bg-waris-primary-soft text-waris-primary flex items-center justify-center border border-waris-primary-border">
-                    <span class="w-3 h-3 rounded-full bg-waris-primary-muted animate-pulse"></span>
+                <div class="w-8 h-8 sm:w-10 sm:h-10 rounded-xl sm:rounded-2xl bg-waris-primary-soft text-waris-primary flex items-center justify-center border border-waris-primary-border shrink-0">
+                    <x-icon name="package" class="w-4 h-4 sm:w-5 sm:h-5" />
                 </div>
             </div>
 
-            <div class="bg-waris-surface p-5 rounded-3xl border border-waris-border shadow-2xs flex items-center justify-between">
-                <div>
-                    <span class="text-[10px] font-bold text-waris-faint uppercase tracking-wider block">Terkunci (Deal)</span>
-                    <span class="text-2xl font-bold text-waris-text-secondary block mt-1">{{ $lockedItems }}</span>
+            <div class="bg-waris-surface p-3.5 sm:p-5 rounded-2xl sm:rounded-3xl border border-waris-border shadow-2xs flex items-center justify-between gap-2">
+                <div class="min-w-0">
+                    <span class="text-[10px] font-bold text-waris-faint uppercase tracking-wider block truncate">Barang Tersedia</span>
+                    <span class="text-xl sm:text-2xl font-bold text-waris-primary-muted block mt-1">{{ $availableItems }}</span>
                 </div>
-                <div class="w-10 h-10 rounded-2xl bg-waris-surface-hover text-waris-muted flex items-center justify-center border border-waris-border">
-                    <x-icon name="lock" class="w-5 h-5" />
+                <div class="w-8 h-8 sm:w-10 sm:h-10 rounded-xl sm:rounded-2xl bg-waris-primary-soft text-waris-primary flex items-center justify-center border border-waris-primary-border shrink-0">
+                    <span class="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-waris-primary-muted animate-pulse"></span>
                 </div>
             </div>
 
-            <div class="bg-waris-surface p-5 rounded-3xl border border-waris-border shadow-2xs flex items-center justify-between">
-                <div>
-                    <span class="text-[10px] font-bold text-waris-faint uppercase tracking-wider block">Peminat Masuk</span>
-                    <span class="text-2xl font-bold text-waris-accent block mt-1">{{ $totalClaimsReceived }}</span>
+            <div class="bg-waris-surface p-3.5 sm:p-5 rounded-2xl sm:rounded-3xl border border-waris-border shadow-2xs flex items-center justify-between gap-2">
+                <div class="min-w-0">
+                    <span class="text-[10px] font-bold text-waris-faint uppercase tracking-wider block truncate">Terkunci (Deal)</span>
+                    <span class="text-xl sm:text-2xl font-bold text-waris-text-secondary block mt-1">{{ $lockedItems }}</span>
                 </div>
-                <div class="w-10 h-10 rounded-2xl bg-waris-accent-soft text-waris-accent-text flex items-center justify-center border border-waris-accent-border">
-                    <x-icon name="inbox" class="w-5 h-5" />
+                <div class="w-8 h-8 sm:w-10 sm:h-10 rounded-xl sm:rounded-2xl bg-waris-surface-hover text-waris-muted flex items-center justify-center border border-waris-border shrink-0">
+                    <x-icon name="lock" class="w-4 h-4 sm:w-5 sm:h-5" />
+                </div>
+            </div>
+
+            <div class="bg-waris-surface p-3.5 sm:p-5 rounded-2xl sm:rounded-3xl border border-waris-border shadow-2xs flex items-center justify-between gap-2">
+                <div class="min-w-0">
+                    <span class="text-[10px] font-bold text-waris-faint uppercase tracking-wider block truncate">Peminat Masuk</span>
+                    <span class="text-xl sm:text-2xl font-bold text-waris-accent block mt-1">{{ $totalClaimsReceived }}</span>
+                </div>
+                <div class="w-8 h-8 sm:w-10 sm:h-10 rounded-xl sm:rounded-2xl bg-waris-accent-soft text-waris-accent-text flex items-center justify-center border border-waris-accent-border shrink-0">
+                    <x-icon name="inbox" class="w-4 h-4 sm:w-5 sm:h-5" />
                 </div>
             </div>
         </div>
 
         <!-- 3. Filter Status Barang -->
-        <div class="flex items-center space-x-2 overflow-x-auto pb-1 scrollbar-none text-xs font-bold">
+        <div class="flex flex-wrap items-center gap-2 text-xs font-bold">
             <a href="{{ route('items.my', array_merge(request()->except('status', 'page'), ['status' => ''])) }}" 
                class="px-3.5 py-2 rounded-xl transition-all {{ !request()->filled('status') ? 'bg-waris-primary text-white shadow-2xs' : 'bg-waris-surface border border-waris-border text-waris-muted hover:text-waris-primary' }}">
                 Semua Barang ({{ $totalItems }})
@@ -145,7 +145,7 @@
                         </div>
 
                         <!-- Baris Tombol Aksi Bawah -->
-                        <div class="pt-4 mt-3 border-t border-waris-surface-muted flex items-center justify-between gap-2">
+                        <div class="pt-4 mt-3 border-t border-waris-surface-muted flex flex-wrap items-center justify-between gap-2">
                             <div class="flex items-center space-x-2">
                                 <a href="{{ route('items.show', $item) }}" 
                                    class="px-3 py-1.5 bg-waris-surface-muted hover:bg-waris-border text-waris-text-secondary rounded-xl text-xs font-bold transition-colors">
@@ -157,7 +157,7 @@
                                 </a>
                             </div>
 
-                            <div class="flex items-center space-x-2">
+                            <div class="flex flex-wrap items-center gap-2">
                                 <a href="{{ route('claims.incoming', ['item_id' => $item->id]) }}" 
                                    class="px-3 py-1.5 bg-waris-primary hover:bg-waris-primary-hover text-white rounded-xl text-xs font-bold transition-colors flex items-center space-x-1">
                                     <x-icon name="inbox" class="w-3.5 h-3.5" />

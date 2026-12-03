@@ -119,7 +119,7 @@
                     <span>/</span>
                     <span class="text-waris-accent-text font-bold">Portal Moderasi Admin</span>
                 </nav>
-                <div class="flex items-center space-x-2.5">
+                <div class="flex flex-wrap items-center gap-2.5">
                     <h1 class="text-2xl sm:text-3xl font-bold text-waris-text tracking-tight">
                         Portal Moderasi Kampus
                     </h1>
@@ -144,52 +144,52 @@
         </div>
 
         <!-- 2. Ringkasan Metrik Platform -->
-        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
-            <div class="bg-waris-surface p-5 rounded-3xl border border-waris-border shadow-2xs flex items-center justify-between">
-                <div>
-                    <span class="text-[10px] font-bold text-waris-faint uppercase tracking-wider block">Mahasiswa Terdaftar</span>
-                    <span class="text-2xl font-bold text-waris-text block mt-1">{{ $totalStudents }}</span>
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+            <div class="bg-waris-surface p-3.5 sm:p-5 rounded-2xl sm:rounded-3xl border border-waris-border shadow-2xs flex items-center justify-between gap-2">
+                <div class="min-w-0">
+                    <span class="text-[10px] font-bold text-waris-faint uppercase tracking-wider block truncate">Mahasiswa Terdaftar</span>
+                    <span class="text-xl sm:text-2xl font-bold text-waris-text block mt-1">{{ $totalStudents }}</span>
                 </div>
-                <div class="w-10 h-10 rounded-2xl bg-waris-primary-soft text-waris-primary flex items-center justify-center border border-waris-primary-border">
-                    <x-icon name="users" class="w-5 h-5 text-waris-primary-muted" />
-                </div>
-            </div>
-
-            <div class="bg-waris-surface p-5 rounded-3xl border border-waris-border shadow-2xs flex items-center justify-between">
-                <div>
-                    <span class="text-[10px] font-bold text-waris-faint uppercase tracking-wider block">Total Listing Barang</span>
-                    <span class="text-2xl font-bold text-waris-primary block mt-1">{{ $totalItems }}</span>
-                </div>
-                <div class="w-10 h-10 rounded-2xl bg-waris-primary-soft text-waris-primary flex items-center justify-center border border-waris-primary-border">
-                    <x-icon name="package" class="w-5 h-5 text-waris-primary-muted" />
+                <div class="w-8 h-8 sm:w-10 sm:h-10 rounded-xl sm:rounded-2xl bg-waris-primary-soft text-waris-primary flex items-center justify-center border border-waris-primary-border shrink-0">
+                    <x-icon name="users" class="w-4 h-4 sm:w-5 sm:h-5 text-waris-primary-muted" />
                 </div>
             </div>
 
-            <div class="bg-waris-surface p-5 rounded-3xl border border-waris-border shadow-2xs flex items-center justify-between">
-                <div>
-                    <span class="text-[10px] font-bold text-waris-faint uppercase tracking-wider block">Sirkulasi Aktif</span>
-                    <span class="text-2xl font-bold text-waris-primary-muted block mt-1">{{ $activeItems }}</span>
-                    <span class="text-[10px] text-waris-faint block mt-0.5">{{ $lockedItems }} Terkunci / Deal</span>
+            <div class="bg-waris-surface p-3.5 sm:p-5 rounded-2xl sm:rounded-3xl border border-waris-border shadow-2xs flex items-center justify-between gap-2">
+                <div class="min-w-0">
+                    <span class="text-[10px] font-bold text-waris-faint uppercase tracking-wider block truncate">Total Listing Barang</span>
+                    <span class="text-xl sm:text-2xl font-bold text-waris-primary block mt-1">{{ $totalItems }}</span>
                 </div>
-                <div class="w-10 h-10 rounded-2xl bg-waris-primary-soft text-waris-primary-muted flex items-center justify-center border border-waris-primary-border">
-                    <span class="w-3 h-3 rounded-full bg-waris-primary-muted animate-pulse"></span>
+                <div class="w-8 h-8 sm:w-10 sm:h-10 rounded-xl sm:rounded-2xl bg-waris-primary-soft text-waris-primary flex items-center justify-center border border-waris-primary-border shrink-0">
+                    <x-icon name="package" class="w-4 h-4 sm:w-5 sm:h-5 text-waris-primary-muted" />
                 </div>
             </div>
 
-            <div class="bg-waris-surface p-5 rounded-3xl border border-waris-border shadow-2xs flex items-center justify-between">
-                <div>
-                    <span class="text-[10px] font-bold text-waris-faint uppercase tracking-wider block">Akun Ditangguhkan</span>
-                    <span class="text-2xl font-bold {{ $suspendedStudents > 0 ? 'text-waris-danger' : 'text-waris-text' }} block mt-1">{{ $suspendedStudents }}</span>
-                    <span class="text-[10px] text-waris-faint block mt-0.5">Pelanggaran Komunitas</span>
+            <div class="bg-waris-surface p-3.5 sm:p-5 rounded-2xl sm:rounded-3xl border border-waris-border shadow-2xs flex items-center justify-between gap-2">
+                <div class="min-w-0">
+                    <span class="text-[10px] font-bold text-waris-faint uppercase tracking-wider block truncate">Sirkulasi Aktif</span>
+                    <span class="text-xl sm:text-2xl font-bold text-waris-primary-muted block mt-1">{{ $activeItems }}</span>
+                    <span class="text-[10px] text-waris-faint block mt-0.5 truncate">{{ $lockedItems }} Terkunci / Deal</span>
                 </div>
-                <div class="w-10 h-10 rounded-2xl {{ $suspendedStudents > 0 ? 'bg-waris-danger-soft text-waris-danger border-waris-danger-border' : 'bg-waris-surface-hover text-waris-subtle border-waris-border' }} flex items-center justify-center border">
-                    <x-icon name="alert-triangle" class="w-5 h-5" />
+                <div class="w-8 h-8 sm:w-10 sm:h-10 rounded-xl sm:rounded-2xl bg-waris-primary-soft text-waris-primary-muted flex items-center justify-center border border-waris-primary-border shrink-0">
+                    <span class="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-waris-primary-muted animate-pulse"></span>
+                </div>
+            </div>
+
+            <div class="bg-waris-surface p-3.5 sm:p-5 rounded-2xl sm:rounded-3xl border border-waris-border shadow-2xs flex items-center justify-between gap-2">
+                <div class="min-w-0">
+                    <span class="text-[10px] font-bold text-waris-faint uppercase tracking-wider block truncate">Akun Ditangguhkan</span>
+                    <span class="text-xl sm:text-2xl font-bold {{ $suspendedStudents > 0 ? 'text-waris-danger' : 'text-waris-text' }} block mt-1">{{ $suspendedStudents }}</span>
+                    <span class="text-[10px] text-waris-faint block mt-0.5 truncate">Pelanggaran Komunitas</span>
+                </div>
+                <div class="w-8 h-8 sm:w-10 sm:h-10 rounded-xl sm:rounded-2xl {{ $suspendedStudents > 0 ? 'bg-waris-danger-soft text-waris-danger border-waris-danger-border' : 'bg-waris-surface-hover text-waris-subtle border-waris-border' }} flex items-center justify-center border shrink-0">
+                    <x-icon name="alert-triangle" class="w-4 h-4 sm:w-5 sm:h-5" />
                 </div>
             </div>
         </div>
 
         <!-- 3. Tab Navigasi Moderasi (Barang vs Mahasiswa) -->
-        <div class="flex items-center space-x-3 border-b border-waris-border pb-3">
+        <div class="flex flex-wrap items-center gap-2 sm:gap-3 border-b border-waris-border pb-3">
             <button type="button" 
                     @click="activeTab = 'items'" 
                     class="px-5 py-2.5 rounded-2xl text-xs font-bold transition-all flex items-center space-x-2 cursor-pointer active:scale-[0.98]"
@@ -569,7 +569,7 @@
                  onclick="window.closeDeleteModal()"
                  @click="closeDeleteModal()"></div>
 
-            <div class="flex min-h-full items-center justify-center p-4 text-center sm:p-0">
+            <div class="flex min-h-full items-center justify-center p-3 text-center sm:p-0">
                 <div x-show="deleteModalOpen"
                      x-transition:enter="ease-out duration-300"
                      x-transition:enter-start="opacity-0 translate-y-4 sm:translate-y-0 sm:scale-95"
@@ -649,7 +649,7 @@
                  onclick="window.closeSuspendModal()"
                  @click="closeSuspendModal()"></div>
 
-            <div class="flex min-h-full items-center justify-center p-4 text-center sm:p-0">
+            <div class="flex min-h-full items-center justify-center p-3 text-center sm:p-0">
                 <div x-show="suspendModalOpen"
                      x-transition:enter="ease-out duration-300"
                      x-transition:enter-start="opacity-0 translate-y-4 sm:translate-y-0 sm:scale-95"

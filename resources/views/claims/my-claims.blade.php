@@ -25,7 +25,7 @@
         </div>
 
         <!-- 2. Filter Tab Status -->
-        <div class="flex items-center space-x-2 overflow-x-auto pb-1 scrollbar-none text-xs font-bold">
+        <div class="flex flex-wrap items-center gap-2 text-xs font-bold">
             <a href="{{ route('claims.my', array_merge(request()->except('status', 'page'), ['status' => ''])) }}" 
                class="px-3.5 py-2 rounded-xl transition-all {{ !request()->filled('status') ? 'bg-waris-primary text-white shadow-2xs' : 'bg-waris-surface border border-waris-border text-waris-muted hover:text-waris-primary' }}">
                 Semua ({{ $totalCount }})
@@ -50,11 +50,11 @@
         @if ($claims->count() > 0)
             <div class="space-y-5">
                 @foreach ($claims as $claim)
-                    <div class="bg-waris-surface rounded-3xl border border-waris-border shadow-2xs p-5 sm:p-6 transition-all hover:border-waris-border-strong">
-                        <div class="flex flex-col lg:flex-row lg:items-start justify-between gap-6">
+                    <div class="bg-waris-surface rounded-3xl border border-waris-border shadow-2xs p-4 sm:p-6 transition-all hover:border-waris-border-strong">
+                        <div class="flex flex-col lg:flex-row lg:items-start justify-between gap-5 sm:gap-6">
                             
                             <!-- Sisi Kiri: Rincian Barang & Pengajuan -->
-                            <div class="space-y-4 flex-1">
+                            <div class="space-y-4 flex-1 min-w-0">
                                 
                                 <div class="flex items-start space-x-4 pb-3 border-b border-waris-surface-muted">
                                     <img src="{{ $claim->item->primary_image_url }}" 
@@ -103,7 +103,7 @@
                             </div>
 
                             <!-- Sisi Kanan: Status & Kontak Unlocked -->
-                            <div class="lg:w-80 shrink-0 pt-2 lg:pt-0 lg:border-l lg:border-waris-surface-muted lg:ps-6">
+                            <div class="w-full lg:w-80 shrink-0 pt-2 lg:pt-0 lg:border-l lg:border-waris-surface-muted lg:ps-6">
                                 
                                 @if ($claim->status === 'approved')
                                     @php

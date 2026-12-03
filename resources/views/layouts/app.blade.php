@@ -24,7 +24,7 @@
             [x-cloak] { display: none !important; }
         </style>
     </head>
-    <body class="font-sans antialiased text-waris-text bg-waris-bg flex flex-col min-h-screen selection:bg-waris-primary-soft selection:text-waris-primary">
+    <body class="font-sans antialiased text-waris-text bg-waris-bg flex flex-col min-h-screen overflow-x-clip selection:bg-waris-primary-soft selection:text-waris-primary">
         
         <!-- Navbar Atas -->
         @include('layouts.navigation')

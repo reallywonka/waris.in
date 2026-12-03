@@ -59,7 +59,7 @@
          @click="close()" 
          class="fixed inset-0 bg-waris-text/60 backdrop-blur-xs transition-opacity"></div>
 
-    <div class="flex min-h-full items-center justify-center p-4 text-center sm:p-0">
+    <div class="flex min-h-full items-center justify-center p-3 text-center sm:p-0">
         <!-- Card Popup Dialog -->
         <div x-show="isOpen"
              x-transition:enter="ease-out duration-200"

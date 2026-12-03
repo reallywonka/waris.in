@@ -1,8 +1,8 @@
 <x-guest-layout>
-    <div class="w-full bg-waris-surface rounded-3xl shadow-2xl overflow-hidden grid grid-cols-1 md:grid-cols-12 border border-waris-primary/10 max-h-[92vh]">
+    <div class="w-full bg-waris-surface rounded-2xl sm:rounded-3xl shadow-2xl overflow-hidden grid grid-cols-1 md:grid-cols-12 border border-waris-primary/10 md:max-h-[92vh]">
         
         <!-- Sisi Kiri: Ringkasan Platform -->
-        <div class="md:col-span-5 bg-waris-primary-soft/80 p-6 lg:p-8 flex flex-col justify-between border-b md:border-b-0 md:border-r border-waris-border">
+        <div class="order-2 md:order-1 md:col-span-5 bg-waris-primary-soft/80 p-5 sm:p-6 lg:p-8 flex flex-col justify-between border-t md:border-t-0 md:border-r border-waris-border">
             <div>
                 <h2 class="mt-2 text-xl lg:text-2xl font-bold text-waris-text leading-snug">
                     Sharing dan tukar barang kuliah sesama teman kampus.
@@ -51,7 +51,7 @@
         </div>
 
         <!-- Sisi Kanan: Form Login -->
-        <div class="md:col-span-7 p-6 lg:p-8 flex flex-col justify-between overflow-y-auto">
+        <div class="order-1 md:order-2 md:col-span-7 p-5 sm:p-6 lg:p-8 flex flex-col justify-between md:overflow-y-auto">
             <div>
                 <!-- Brand & Header -->
                 <div class="flex items-center justify-between">

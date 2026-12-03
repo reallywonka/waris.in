@@ -234,7 +234,7 @@
                 @csrf
 
                 <!-- LANGKAH 1: INFORMASI DASAR BARANG -->
-                <div class="bg-waris-surface rounded-2xl p-6 border border-waris-border shadow-2xs space-y-4">
+                <div class="bg-waris-surface rounded-2xl p-4 sm:p-6 border border-waris-border shadow-2xs space-y-4">
                     <div class="flex items-center justify-between border-b border-waris-surface-muted pb-3">
                         <div class="flex items-center space-x-2.5">
                             <span class="w-6 h-6 rounded-full bg-waris-primary text-white font-bold text-xs flex items-center justify-center">1</span>
@@ -328,7 +328,7 @@
                 </div>
 
                 <!-- LANGKAH 2: FOTO BARANG -->
-                <div class="bg-waris-surface rounded-2xl p-6 border border-waris-border shadow-2xs space-y-4">
+                <div class="bg-waris-surface rounded-2xl p-4 sm:p-6 border border-waris-border shadow-2xs space-y-4">
                     <div class="flex items-center justify-between border-b border-waris-surface-muted pb-3">
                         <div class="flex items-center space-x-2.5">
                             <span class="w-6 h-6 rounded-full bg-waris-primary text-white font-bold text-xs flex items-center justify-center">2</span>
@@ -341,7 +341,7 @@
                         
                         <!-- Slot Foto 1 (Utama) -->
                         <div id="photoSlotBox1"
-                             class="relative border-2 rounded-xl p-2 text-center transition-all h-36 flex flex-col items-center justify-center overflow-hidden group cursor-pointer border-dashed border-waris-border-strong hover:border-waris-primary bg-waris-surface-hover"
+                             class="relative border-2 rounded-xl p-2 text-center transition-all h-32 sm:h-36 flex flex-col items-center justify-center overflow-hidden group cursor-pointer border-dashed border-waris-border-strong hover:border-waris-primary bg-waris-surface-hover"
                              :class="photoPreview1 ? 'border-waris-primary bg-waris-primary-soft/20' : 'border-dashed border-waris-border-strong hover:border-waris-primary bg-waris-surface-hover'">
                             
                             <!-- State Preview Saat File Sudah Dipilih -->
@@ -390,7 +390,7 @@
 
                         <!-- Slot Foto 2 (Detail) -->
                         <div id="photoSlotBox2"
-                             class="relative border-2 rounded-xl p-2 text-center transition-all h-36 flex flex-col items-center justify-center overflow-hidden group cursor-pointer border-dashed border-waris-border-strong hover:border-waris-primary bg-waris-surface-hover"
+                             class="relative border-2 rounded-xl p-2 text-center transition-all h-32 sm:h-36 flex flex-col items-center justify-center overflow-hidden group cursor-pointer border-dashed border-waris-border-strong hover:border-waris-primary bg-waris-surface-hover"
                              :class="photoPreview2 ? 'border-waris-primary bg-waris-primary-soft/20' : 'border-dashed border-waris-border-strong hover:border-waris-primary bg-waris-surface-hover'">
                             
                             <!-- State Preview Saat File Sudah Dipilih -->
@@ -439,7 +439,7 @@
 
                         <!-- Slot Foto 3 (Pelengkap) -->
                         <div id="photoSlotBox3"
-                             class="relative border-2 rounded-xl p-2 text-center transition-all h-36 flex flex-col items-center justify-center overflow-hidden group cursor-pointer border-dashed border-waris-border-strong hover:border-waris-primary bg-waris-surface-hover"
+                             class="relative border-2 rounded-xl p-2 text-center transition-all h-32 sm:h-36 flex flex-col items-center justify-center overflow-hidden group cursor-pointer border-dashed border-waris-border-strong hover:border-waris-primary bg-waris-surface-hover"
                              :class="photoPreview3 ? 'border-waris-primary bg-waris-primary-soft/20' : 'border-dashed border-waris-border-strong hover:border-waris-primary bg-waris-surface-hover'">
                             
                             <!-- State Preview Saat File Sudah Dipilih -->
@@ -501,7 +501,7 @@
                 </div>
 
                 <!-- LANGKAH 3: FORMAT LISTING -->
-                <div class="bg-waris-surface rounded-2xl p-6 border border-waris-border shadow-2xs space-y-4">
+                <div class="bg-waris-surface rounded-2xl p-4 sm:p-6 border border-waris-border shadow-2xs space-y-4">
                     <div class="flex items-center justify-between border-b border-waris-surface-muted pb-3">
                         <div class="flex items-center space-x-2.5">
                             <span class="w-6 h-6 rounded-full bg-waris-primary text-white font-bold text-xs flex items-center justify-center">3</span>
@@ -654,7 +654,7 @@
                 </div>
 
                 <!-- LANGKAH 4: KONTAK & JANJI TEMU (COD) -->
-                <div class="bg-waris-surface rounded-2xl p-6 border border-waris-border shadow-2xs space-y-4">
+                <div class="bg-waris-surface rounded-2xl p-4 sm:p-6 border border-waris-border shadow-2xs space-y-4">
                     <div class="flex items-center justify-between border-b border-waris-surface-muted pb-3">
                         <div class="flex items-center space-x-2.5">
                             <span class="w-6 h-6 rounded-full bg-waris-primary text-white font-bold text-xs flex items-center justify-center">4</span>
@@ -705,12 +705,12 @@
                 </div>
 
                 <!-- Tombol Aksi Bawah -->
-                <div class="flex items-center justify-between pt-1">
-                    <a href="{{ route('items.index') }}" class="px-4 py-2.5 rounded-xl text-xs font-semibold text-waris-muted hover:bg-waris-surface-muted transition-colors">
+                <div class="flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-between gap-3 pt-1">
+                    <a href="{{ route('items.index') }}" class="w-full sm:w-auto text-center px-4 py-2.5 rounded-xl text-xs font-semibold text-waris-muted hover:bg-waris-surface-muted transition-colors">
                         Batalkan
                     </a>
                     <button type="submit" 
-                            class="px-6 py-2.5 bg-waris-accent hover:bg-waris-accent-hover active:bg-waris-accent-active text-white font-semibold text-xs sm:text-sm rounded-xl shadow-xs transition-colors flex items-center space-x-2 cursor-pointer">
+                            class="w-full sm:w-auto justify-center px-6 py-2.5 bg-waris-accent hover:bg-waris-accent-hover active:bg-waris-accent-active text-white font-semibold text-xs sm:text-sm rounded-xl shadow-xs transition-colors flex items-center space-x-2 cursor-pointer">
                         <span>Pasang Barang Sekarang</span>
                         <x-icon name="arrow-right" class="w-4 h-4 text-white" />
                     </button>
@@ -719,7 +719,7 @@
             </form>
 
             <!-- ================= KOLOM KANAN: LIVE PREVIEW KARTU FEED ================= -->
-            <div class="w-full lg:w-80 xl:w-96 shrink-0 min-w-0 sticky top-24 space-y-4">
+            <div class="w-full lg:w-80 xl:w-96 shrink-0 min-w-0 lg:sticky lg:top-24 space-y-4">
                 
                 <div class="bg-waris-surface rounded-2xl p-5 border border-waris-border shadow-2xs space-y-3">
                     <div class="flex items-center justify-between pb-2.5 border-b border-waris-surface-muted">
@@ -743,25 +743,24 @@
                                 <span class="text-xs font-medium">Foto barang akan tampil di sini</span>
                             </div>
 
-                            <!-- Badge Mode -->
-                            <div class="absolute top-2.5 left-2.5 z-10">
-                                <span x-show="mode === 'harga_pas'" x-cloak class="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-semibold bg-waris-accent text-white shadow-2xs">
-                                    <x-icon name="tag" class="w-3 h-3 text-white me-1 inline" />
-                                    <span>Rp <span x-text="formatPrice(price)"></span></span>
-                                </span>
-                                <span x-show="mode === 'gratis'" x-cloak class="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-semibold bg-waris-primary text-white shadow-2xs">
-                                    <x-icon name="gift" class="w-3 h-3 text-white me-1 inline" />
-                                    <span>Gratis</span>
-                                </span>
-                                <span x-show="mode === 'barter'" x-cloak class="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-semibold bg-waris-barter text-white shadow-2xs">
-                                    <x-icon name="repeat" class="w-3 h-3 text-white me-1 inline" />
-                                    <span>Barter</span>
-                                </span>
-                            </div>
+                            <!-- Badge Mode & Ketersediaan dalam 1 baris agar tidak bertumpuk -->
+                            <div class="absolute top-2.5 inset-x-2.5 z-10 flex items-start justify-between gap-1.5 pointer-events-none">
+                                <div>
+                                    <span x-show="mode === 'harga_pas'" x-cloak class="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-semibold bg-waris-accent text-white shadow-2xs">
+                                        <x-icon name="tag" class="w-3 h-3 text-white me-1 inline" />
+                                        <span>Rp <span x-text="formatPrice(price)"></span></span>
+                                    </span>
+                                    <span x-show="mode === 'gratis'" x-cloak class="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-semibold bg-waris-primary text-white shadow-2xs">
+                                        <x-icon name="gift" class="w-3 h-3 text-white me-1 inline" />
+                                        <span>Gratis</span>
+                                    </span>
+                                    <span x-show="mode === 'barter'" x-cloak class="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-semibold bg-waris-barter text-white shadow-2xs">
+                                        <x-icon name="repeat" class="w-3 h-3 text-white me-1 inline" />
+                                        <span>Barter</span>
+                                    </span>
+                                </div>
 
-                            <!-- Badge Ketersediaan -->
-                            <div class="absolute top-2.5 right-2.5 z-10">
-                                <span class="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-medium bg-waris-surface text-waris-primary shadow-2xs border border-waris-primary-border">
+                                <span class="shrink-0 inline-flex items-center px-2 py-0.5 rounded-md text-xs font-medium bg-waris-surface text-waris-primary shadow-2xs border border-waris-primary-border">
                                     <span class="w-1.5 h-1.5 rounded-full bg-waris-primary-muted me-1"></span>
                                     Tersedia
                                 </span>

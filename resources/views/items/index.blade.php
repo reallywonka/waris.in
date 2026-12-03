@@ -17,18 +17,18 @@
             </div>
 
             <!-- Stats Bar Kanan -->
-            <div class="flex items-center space-x-3 bg-waris-surface p-3.5 rounded-xl border border-waris-border shadow-2xs self-start lg:self-auto shrink-0">
-                <div class="text-center px-4 border-r border-waris-surface-muted">
-                    <span class="block text-xl font-bold text-waris-text">{{ $totalListing }}</span>
-                    <span class="text-xs text-waris-faint font-medium">Total Listing</span>
+            <div class="w-full lg:w-auto grid grid-cols-3 divide-x divide-waris-surface-muted bg-waris-surface p-3 sm:p-3.5 rounded-xl border border-waris-border shadow-2xs shrink-0">
+                <div class="text-center px-2 sm:px-4">
+                    <span class="block text-lg sm:text-xl font-bold text-waris-text">{{ $totalListing }}</span>
+                    <span class="text-[11px] sm:text-xs text-waris-faint font-medium">Total Listing</span>
                 </div>
-                <div class="text-center px-4 border-r border-waris-surface-muted">
-                    <span class="block text-xl font-bold text-waris-primary-muted">{{ $gratisCount }}</span>
-                    <span class="text-xs text-waris-faint font-medium">Gratis</span>
+                <div class="text-center px-2 sm:px-4">
+                    <span class="block text-lg sm:text-xl font-bold text-waris-primary-muted">{{ $gratisCount }}</span>
+                    <span class="text-[11px] sm:text-xs text-waris-faint font-medium">Gratis</span>
                 </div>
-                <div class="text-center px-4">
-                    <span class="block text-xl font-bold text-waris-barter">{{ $fakultasCount }}</span>
-                    <span class="text-xs text-waris-faint font-medium">Fakultas</span>
+                <div class="text-center px-2 sm:px-4">
+                    <span class="block text-lg sm:text-xl font-bold text-waris-barter">{{ $fakultasCount }}</span>
+                    <span class="text-[11px] sm:text-xs text-waris-faint font-medium">Fakultas</span>
                 </div>
             </div>
         </div>
@@ -68,10 +68,10 @@
                 </div>
 
                 <!-- Baris 2: Filter Mode Pills + Kategori + Kondisi + Checkbox Tersedia -->
-                <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-waris-surface-muted text-xs">
+                <div class="flex flex-wrap items-center justify-between gap-3.5 pt-3.5 border-t border-waris-surface-muted text-xs">
                     
                     <!-- Mode Pills Toggle Solid -->
-                    <div class="flex flex-wrap items-center gap-1.5">
+                    <div class="flex flex-wrap items-center gap-2">
                         <a href="{{ route('items.index', array_merge(request()->except('mode', 'page'), ['mode' => ''])) }}"
                            class="px-3.5 py-1.5 rounded-xl font-bold transition-all {{ !request('mode') ? 'bg-waris-primary-hover text-white' : 'bg-waris-surface-muted text-waris-text-secondary hover:bg-waris-border' }}">
                             Semua <span class="text-[10px] opacity-80">({{ $totalListing }})</span>
@@ -97,15 +97,15 @@
                     </div>
 
                     <!-- Dropdown Kategori & Kondisi & Checkbox -->
-                    <div class="flex flex-wrap items-center gap-2">
-                        <select name="category" onchange="this.form.submit()" class="py-1.5 px-3 text-xs rounded-xl border-waris-border focus:border-waris-primary focus:ring-waris-primary bg-waris-surface-hover text-waris-text font-medium">
+                    <div class="flex flex-wrap items-center gap-2 w-full sm:w-auto">
+                        <select name="category" onchange="this.form.submit()" class="w-full sm:w-auto py-1.5 px-3 text-xs rounded-xl border-waris-border focus:border-waris-primary focus:ring-waris-primary bg-waris-surface-hover text-waris-text font-medium">
                             <option value="Semua">Semua Kategori</option>
                             @foreach ($categories as $cat)
                                 <option value="{{ $cat }}" {{ request('category') === $cat ? 'selected' : '' }}>{{ $cat }}</option>
                             @endforeach
                         </select>
 
-                        <select name="condition" onchange="this.form.submit()" class="py-1.5 px-3 text-xs rounded-xl border-waris-border focus:border-waris-primary focus:ring-waris-primary bg-waris-surface-hover text-waris-text font-medium">
+                        <select name="condition" onchange="this.form.submit()" class="w-full sm:w-auto py-1.5 px-3 text-xs rounded-xl border-waris-border focus:border-waris-primary focus:ring-waris-primary bg-waris-surface-hover text-waris-text font-medium">
                             <option value="Semua">Semua Kondisi</option>
                             <option value="Baru (Gress)" {{ request('condition') === 'Baru (Gress)' ? 'selected' : '' }}>Baru (Gress)</option>
                             <option value="Seperti Baru" {{ request('condition') === 'Seperti Baru' ? 'selected' : '' }}>Seperti Baru</option>
@@ -126,7 +126,7 @@
         </div>
 
         <!-- 3. Status Hasil Pencarian & Sorting -->
-        <div class="flex items-center justify-between text-xs text-waris-subtle font-medium px-1">
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-waris-subtle font-medium px-1">
             <div class="flex items-center space-x-1.5">
                 <x-icon name="package" class="w-3.5 h-3.5 text-waris-faint" />
                 <span>Menampilkan <strong class="text-waris-text font-bold">{{ $items->total() }}</strong> barang di kampus</span>
@@ -151,7 +151,7 @@
             @forelse ($items as $item)
                 <x-item-card :item="$item" />
             @empty
-                <div class="col-span-3 text-center py-16 bg-waris-surface rounded-3xl border border-dashed border-waris-border-strong space-y-2">
+                <div class="col-span-full text-center py-12 sm:py-16 px-4 bg-waris-surface rounded-3xl border border-dashed border-waris-border-strong space-y-2">
                     <x-icon name="search" class="w-10 h-10 text-waris-faint mx-auto" />
                     <h4 class="font-bold text-waris-text text-base">Tidak ada barang yang cocok</h4>
                     <p class="text-xs text-waris-subtle max-w-sm mx-auto">
@@ -172,9 +172,9 @@
         </div>
 
         <!-- 6. Bottom Banner CTA -->
-        <div class="bg-waris-primary-hover rounded-2xl p-7 sm:p-8 text-white flex flex-col sm:flex-row items-center justify-between gap-6">
-            <div class="flex items-center space-x-4">
-                <div class="w-12 h-12 rounded-xl bg-white/10 flex items-center justify-center shrink-0 border border-white/20">
+        <div class="bg-waris-primary-hover rounded-2xl p-5 sm:p-8 text-white flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5 sm:gap-6">
+            <div class="flex items-start sm:items-center space-x-3.5 sm:space-x-4">
+                <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-white/10 flex items-center justify-center shrink-0 border border-white/20">
                     <x-icon name="recycle" class="w-6 h-6 text-waris-primary-border" />
                 </div>
                 <div class="space-y-1">
@@ -185,7 +185,7 @@
                 </div>
             </div>
             <a href="{{ route('items.create') }}" 
-               class="px-5 py-3 bg-waris-accent hover:bg-waris-accent-hover active:bg-waris-accent-active text-white font-bold text-xs sm:text-sm rounded-xl transition-colors shrink-0 flex items-center space-x-2 shadow-xs cursor-pointer">
+               class="w-full sm:w-auto justify-center px-5 py-3 bg-waris-accent hover:bg-waris-accent-hover active:bg-waris-accent-active text-white font-bold text-xs sm:text-sm rounded-xl transition-colors shrink-0 flex items-center space-x-2 shadow-xs cursor-pointer">
                 <x-icon name="plus" class="w-4 h-4 text-white" />
                 <span>Pasang Barang Sekarang</span>
             </a>

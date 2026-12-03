@@ -21,7 +21,7 @@
                 setTimeout(() => this.copied = false, 2500);
             }
          }" 
-         class="space-y-10 pb-20 lg:pb-8">
+         class="space-y-8 sm:space-y-10 pb-24 lg:pb-8">
 
         <!-- 1. Top Bar: Breadcrumbs & Kembali ke Katalog -->
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-2 border-b border-waris-border">
@@ -63,7 +63,7 @@
             <div class="lg:col-span-6 lg:sticky lg:top-28 space-y-4">
                 
                 <!-- Frame Gambar Utama -->
-                <div class="relative bg-waris-surface rounded-3xl overflow-hidden border border-waris-border shadow-2xs aspect-[4/3] min-h-[300px] sm:min-h-[420px] flex items-center justify-center group">
+                <div class="relative bg-waris-surface rounded-3xl overflow-hidden border border-waris-border shadow-2xs aspect-[4/3] min-h-[240px] sm:min-h-[420px] flex items-center justify-center group">
                     <img src="{{ $item->primary_image_url }}"
                          :src="images[activeImageIndex]" 
                          alt="{{ $item->title }}" 
@@ -156,7 +156,7 @@
             <div class="lg:col-span-6 space-y-6">
                 
                 <!-- 1. Header Judul & Tag Kategori -->
-                <div class="bg-waris-surface rounded-3xl p-6 sm:p-7 border border-waris-border shadow-2xs space-y-4">
+                <div class="bg-waris-surface rounded-3xl p-4 sm:p-7 border border-waris-border shadow-2xs space-y-4">
                     <div class="flex flex-wrap items-center gap-2">
                         <span class="inline-flex items-center space-x-1.5 px-3 py-1 rounded-xl text-xs font-bold bg-waris-primary-soft text-waris-primary border border-waris-primary-border">
                             <x-icon name="folder" class="w-3.5 h-3.5 text-waris-primary-muted" />
@@ -179,7 +179,7 @@
                     <!-- Highlight Mode Transaksi -->
                     <div class="p-4 sm:p-5 rounded-2xl {{ $item->mode === 'harga_pas' ? 'bg-waris-accent-soft border border-waris-accent-border' : ($item->mode === 'barter' ? 'bg-waris-barter-soft border border-waris-barter-border' : 'bg-waris-primary-soft border border-waris-primary-border') }}">
                         @if ($item->mode === 'harga_pas')
-                            <div class="flex items-center justify-between">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
                                 <div>
                                     <span class="text-[11px] font-bold text-waris-accent-text uppercase tracking-wider block">Harga Pas Mahasiswa</span>
                                     <span class="text-3xl font-bold text-waris-text mt-1 block">
@@ -195,7 +195,7 @@
                             </p>
                         @elseif ($item->mode === 'barter')
                             <div class="space-y-2.5">
-                                <div class="flex items-center justify-between">
+                                <div class="flex flex-wrap items-center justify-between gap-2">
                                     <span class="text-[11px] font-bold text-waris-barter-text uppercase tracking-wider block">Mode Barter / Tukar Barang</span>
                                     <div class="w-10 h-10 rounded-xl bg-waris-barter-border/40 flex items-center justify-center text-waris-barter border border-waris-barter-border">
                                         <x-icon name="repeat" class="w-5 h-5 text-waris-barter" />
@@ -209,7 +209,7 @@
                                 </div>
                             </div>
                         @else
-                            <div class="flex items-center justify-between">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
                                 <div>
                                     <span class="text-[11px] font-bold text-waris-primary uppercase tracking-wider block">Berbagi Gratis</span>
                                     <span class="text-2xl sm:text-3xl font-bold text-waris-text mt-1 block">
@@ -228,12 +228,12 @@
                 </div>
 
                 <!-- 2. Kartu Profil Pemilik Barang -->
-                <div class="bg-waris-surface rounded-3xl p-5 border border-waris-border shadow-2xs flex items-center justify-between gap-4">
-                    <div class="flex items-center space-x-3.5 truncate">
+                <div class="bg-waris-surface rounded-3xl p-4 sm:p-5 border border-waris-border shadow-2xs flex items-center justify-between gap-3">
+                    <div class="flex items-center space-x-3 min-w-0">
                         <img src="{{ $item->user->avatar ?? 'https://ui-avatars.com/api/?name='.urlencode($item->user->name).'&background=065F46&color=ffffff' }}" 
                              alt="{{ $item->user->name }}" 
-                             class="w-12 h-12 rounded-full object-cover border-2 border-waris-primary/20 shrink-0">
-                        <div class="truncate">
+                             class="w-11 h-11 sm:w-12 sm:h-12 rounded-full object-cover border-2 border-waris-primary/20 shrink-0">
+                        <div class="min-w-0">
                             <div class="flex items-center space-x-1.5">
                                 <span class="font-bold text-waris-text text-sm truncate">{{ $item->user->name }}</span>
                                 <x-icon name="user-check" class="w-4 h-4 text-waris-primary-muted shrink-0" />
@@ -253,7 +253,7 @@
                 </div>
 
                 <!-- 3. Rencana Ketemuan & Catatan Kondisi Fisik -->
-                <div class="bg-waris-surface rounded-3xl p-6 border border-waris-border shadow-2xs space-y-4">
+                <div class="bg-waris-surface rounded-3xl p-4 sm:p-6 border border-waris-border shadow-2xs space-y-4">
                     
                     <div class="space-y-2">
                         <span class="text-[11px] font-bold text-waris-faint uppercase tracking-wider block">
@@ -265,7 +265,7 @@
                                 <div class="w-8 h-8 rounded-xl bg-waris-surface border border-waris-border flex items-center justify-center shrink-0">
                                     <x-icon name="map-pin" class="w-4 h-4 text-waris-primary" />
                                 </div>
-                                <div>
+                                <div class="min-w-0 flex-1">
                                     <span class="text-[10px] text-waris-faint block font-semibold">Titik Lokasi Kampus</span>
                                     <span class="text-waris-text font-bold truncate block">{{ $item->meetup_location ?? 'Sekitar Kampus Utama' }}</span>
                                 </div>
@@ -274,7 +274,7 @@
                                 <div class="w-8 h-8 rounded-xl bg-waris-surface border border-waris-border flex items-center justify-center shrink-0">
                                     <x-icon name="clock" class="w-4 h-4 text-waris-primary" />
                                 </div>
-                                <div>
+                                <div class="min-w-0 flex-1">
                                     <span class="text-[10px] text-waris-faint block font-semibold">Jadwal Ketemuan (COD)</span>
                                     <span class="text-waris-text font-bold truncate block">{{ $item->time_handover ?? 'Fleksibel sepulang kuliah' }}</span>
                                 </div>
@@ -304,10 +304,10 @@
                 </div>
 
                 <!-- 4. Tombol Aksi Kontekstual -->
-                <div class="bg-waris-surface rounded-3xl p-6 border border-waris-border shadow-2xs">
+                <div class="bg-waris-surface rounded-3xl p-4 sm:p-6 border border-waris-border shadow-2xs">
                     @if ($isOwner)
                         <div class="space-y-3">
-                            <div class="bg-waris-primary-soft border border-waris-primary-border text-waris-primary p-3.5 rounded-2xl text-xs flex items-center justify-between">
+                            <div class="bg-waris-primary-soft border border-waris-primary-border text-waris-primary p-3.5 rounded-2xl text-xs flex items-center justify-between gap-3">
                                 <div>
                                     <span class="font-bold block">Status Barang Kamu:</span>
                                     <span class="text-[11px]">{{ $item->claims->count() }} Mahasiswa Mengajukan Klaim / Barter</span>
@@ -326,7 +326,7 @@
                                 </a>
                             </div>
 
-                            <div class="grid grid-cols-2 gap-2.5 pt-1 border-t border-waris-surface-muted">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1 border-t border-waris-surface-muted">
                                 <a href="{{ route('items.edit', $item) }}"
                                    class="w-full py-2.5 px-4 bg-waris-surface hover:bg-waris-surface-hover text-waris-text-secondary hover:text-waris-primary font-bold text-xs rounded-xl transition-colors border border-waris-border flex items-center justify-center space-x-1.5">
                                     <x-icon name="settings" class="w-3.5 h-3.5" />
@@ -404,7 +404,7 @@
         <!-- 3. Rekomendasi Barang Terkait -->
         @if ($relatedItems->count() > 0)
             <div class="pt-10 border-t border-waris-border space-y-6">
-                <div class="flex items-center justify-between">
+                <div class="flex flex-wrap items-center justify-between gap-2">
                     <div>
                         <span class="text-[10px] font-bold text-waris-primary uppercase tracking-wider bg-waris-primary-soft px-2.5 py-1 rounded-md border border-waris-primary-border">
                             ● Rekomendasi Kampus
@@ -428,7 +428,7 @@
         @endif
 
         <!-- 4. Mobile Sticky Bottom Action Bar -->
-        <div class="lg:hidden fixed bottom-0 left-0 right-0 p-3 bg-waris-surface border-t border-waris-border z-40 shadow-lg flex items-center justify-between gap-3">
+        <div class="lg:hidden fixed bottom-0 left-0 right-0 p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] bg-waris-surface border-t border-waris-border z-40 shadow-lg flex items-center justify-between gap-3">
             <div>
                 <span class="text-[10px] text-waris-faint block font-semibold">Mode Transaksi</span>
                 <span class="text-xs font-bold {{ $item->mode === 'harga_pas' ? 'text-waris-accent-text' : ($item->mode === 'barter' ? 'text-waris-barter-text' : 'text-waris-primary') }}">
@@ -490,7 +490,7 @@
                          class="fixed inset-0 bg-waris-text/60 backdrop-blur-xs transition-opacity"
                          @click="claimModalOpen = false"></div>
 
-                    <div class="flex min-h-full items-center justify-center p-4 text-center sm:p-0">
+                    <div class="flex min-h-full items-center justify-center p-3 text-center sm:p-0">
                         <div x-show="claimModalOpen"
                              x-transition:enter="ease-out duration-300"
                              x-transition:enter-start="opacity-0 translate-y-4 sm:translate-y-0 sm:scale-95"
@@ -498,10 +498,10 @@
                              x-transition:leave="ease-in duration-200"
                              x-transition:leave-start="opacity-100 translate-y-0 sm:scale-100"
                              x-transition:leave-end="opacity-0 translate-y-4 sm:translate-y-0 sm:scale-95"
-                             class="relative transform overflow-hidden rounded-3xl bg-waris-surface text-left shadow-2xl transition-all sm:my-8 sm:w-full sm:max-w-lg border border-waris-surface-muted">
+                             class="relative transform overflow-hidden rounded-3xl bg-waris-surface text-left shadow-2xl transition-all w-full sm:my-8 sm:max-w-lg border border-waris-surface-muted">
                             
                             <!-- Header Modal -->
-                            <div class="px-6 pt-6 pb-4 border-b border-waris-surface-muted flex items-start justify-between">
+                            <div class="px-4 sm:px-6 pt-5 sm:pt-6 pb-3.5 sm:pb-4 border-b border-waris-surface-muted flex items-start justify-between">
                                 <div>
                                     <div class="inline-flex items-center space-x-1.5 px-2.5 py-1 rounded-lg text-[11px] font-bold {{ $item->mode === 'barter' ? 'bg-waris-barter-soft text-waris-barter-text border border-waris-barter-border' : ($item->mode === 'harga_pas' ? 'bg-waris-accent-soft text-waris-accent-text border border-waris-accent-border' : 'bg-waris-primary-soft text-waris-primary border border-waris-primary-border') }}">
                                         <x-icon name="{{ $item->mode === 'barter' ? 'repeat' : ($item->mode === 'harga_pas' ? 'tag' : 'gift') }}" class="w-3.5 h-3.5" />
@@ -522,7 +522,7 @@
                             </div>
 
                             <!-- Form Isi Pengajuan -->
-                            <form method="POST" action="{{ route('claims.store', $item) }}" class="p-6 space-y-4">
+                            <form method="POST" action="{{ route('claims.store', $item) }}" class="p-4 sm:p-6 space-y-4">
                                 @csrf
 
                                 @if ($item->mode === 'barter')

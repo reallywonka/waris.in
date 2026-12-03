@@ -1,40 +1,40 @@
 <x-app-layout>
-    <div class="space-y-10 sm:space-y-12">
+    <div class="space-y-6 sm:space-y-10 lg:space-y-12">
         
         <!-- 1. Header Sapaan Mahasiswa (Jika Login) -->
         @auth
-            <div class="bg-waris-surface rounded-2xl p-5 border border-waris-border shadow-2xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                <div class="flex items-center space-x-3.5">
+            <div class="bg-waris-surface rounded-2xl p-4 sm:p-5 border border-waris-border shadow-2xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div class="flex items-center space-x-3 sm:space-x-3.5 min-w-0">
                     <img class="w-11 h-11 rounded-full object-cover border border-waris-primary/20 shrink-0" 
                          src="{{ Auth::user()->avatar ?? 'https://ui-avatars.com/api/?name='.urlencode(Auth::user()->name).'&background=065f46&color=ffffff' }}" 
                          alt="{{ Auth::user()->name }}">
-                    <div>
-                        <div class="flex items-center space-x-2">
-                            <h2 class="text-base font-bold text-waris-text">
+                    <div class="min-w-0">
+                        <div class="flex flex-wrap items-center gap-x-2 gap-y-1">
+                            <h2 class="text-base font-bold text-waris-text truncate">
                                 Halo, {{ Auth::user()->name }}
                             </h2>
-                            <span class="inline-flex items-center space-x-1 text-xs font-medium bg-waris-primary-soft text-waris-primary px-2.5 py-0.5 rounded-full border border-waris-primary-border">
+                            <span class="inline-flex items-center space-x-1 text-xs font-medium bg-waris-primary-soft text-waris-primary px-2.5 py-0.5 rounded-full border border-waris-primary-border shrink-0">
                                 <span class="w-1.5 h-1.5 rounded-full bg-waris-primary-muted"></span>
                                 <span>Mahasiswa Aktif</span>
                             </span>
                         </div>
                         <p class="text-xs text-waris-subtle mt-0.5 flex items-center space-x-1.5">
-                            <x-icon name="graduation-cap" class="w-3.5 h-3.5 text-waris-primary" />
-                            <span>{{ Auth::user()->study_program ?? Auth::user()->faculty ?? 'Program Studi' }} &bull; Semester {{ Auth::user()->semester ?? '1' }}</span>
+                            <x-icon name="graduation-cap" class="w-3.5 h-3.5 text-waris-primary shrink-0" />
+                            <span class="truncate">{{ Auth::user()->study_program ?? Auth::user()->faculty ?? 'Program Studi' }} &bull; Semester {{ Auth::user()->semester ?? '1' }}</span>
                         </p>
                     </div>
                 </div>
 
                 <!-- Ringkasan Statistik & Tombol Pasang Cepat -->
-                <div class="flex items-center space-x-2.5">
+                <div class="flex flex-wrap items-center gap-2.5 w-full sm:w-auto">
                     <div class="bg-waris-bg border border-waris-border rounded-xl px-3.5 py-2 flex items-center space-x-2.5">
-                        <x-icon name="package" class="w-4 h-4 text-waris-primary" />
+                        <x-icon name="package" class="w-4 h-4 text-waris-primary shrink-0" />
                         <div>
                             <span class="block text-xs font-semibold text-waris-text-secondary">{{ $userSharedCount }} Barang Terdaftar</span>
                         </div>
                     </div>
                     <a href="{{ route('items.create') }}" 
-                       class="px-4 py-2 bg-waris-accent hover:bg-waris-accent-hover active:bg-waris-accent-active text-white font-semibold text-xs rounded-xl shadow-xs transition-colors shrink-0 flex items-center space-x-1.5 cursor-pointer">
+                       class="flex-1 sm:flex-none justify-center px-4 py-2 bg-waris-accent hover:bg-waris-accent-hover active:bg-waris-accent-active text-white font-semibold text-xs rounded-xl shadow-xs transition-colors shrink-0 flex items-center space-x-1.5 cursor-pointer">
                         <x-icon name="plus" class="w-4 h-4" />
                         <span>Pasang Barang</span>
                     </a>
@@ -43,7 +43,7 @@
 
             <!-- Section Barang Milik Kamu (Jika Ada) -->
             @if ($myItems->count() > 0)
-                <div class="bg-waris-surface rounded-2xl p-6 border border-waris-border shadow-2xs space-y-4">
+                <div class="bg-waris-surface rounded-2xl p-4 sm:p-6 border border-waris-border shadow-2xs space-y-4">
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-waris-surface-muted">
                         <div>
                             <h3 class="text-sm sm:text-base font-bold text-waris-text tracking-tight">
@@ -54,7 +54,7 @@
                             </p>
                         </div>
 
-                        <div class="flex items-center space-x-2">
+                        <div class="flex flex-wrap items-center gap-2">
                             <a href="{{ route('claims.incoming') }}" 
                                class="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-waris-accent-soft text-waris-accent-text border border-waris-accent-border hover:bg-waris-accent-border/40 transition-colors">
                                 <x-icon name="inbox" class="w-3.5 h-3.5 text-waris-accent" />
@@ -68,7 +68,7 @@
                         </div>
                     </div>
 
-                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
                         @foreach ($myItems as $myItem)
                             @php
                                 $pendingClaims = $myItem->claims->where('status', 'pending')->count();
@@ -108,14 +108,14 @@
                                         <a href="{{ route('items.show', $myItem) }}" class="text-xs font-bold text-waris-text line-clamp-1 hover:text-waris-primary transition-colors">
                                             {{ $myItem->title }}
                                         </a>
-                                        <div class="flex items-center justify-between text-xs text-waris-subtle mt-1">
-                                            <span>{{ $myItem->category }}</span>
-                                            <span>{{ $myItem->condition }}</span>
+                                        <div class="flex items-center justify-between gap-2 text-xs text-waris-subtle mt-1.5">
+                                            <span class="truncate min-w-0">{{ $myItem->category }}</span>
+                                            <span class="shrink-0">{{ $myItem->condition }}</span>
                                         </div>
                                     </div>
                                 </div>
 
-                                <div class="mt-3 pt-2.5 border-t border-waris-border flex items-center justify-between gap-2 text-xs">
+                                <div class="mt-3 pt-3 border-t border-waris-border flex flex-wrap items-center justify-between gap-2 text-xs">
                                     @if ($pendingClaims > 0)
                                         <a href="{{ route('claims.incoming', ['item_id' => $myItem->id]) }}" 
                                            class="inline-flex items-center space-x-1 font-semibold text-waris-accent-text bg-waris-accent-soft hover:bg-waris-accent-border/40 px-2 py-0.5 rounded-md transition-colors">
@@ -141,7 +141,7 @@
         @endauth
 
         <!-- 2. Hero Section: Platform Sharing & Tukar Barang -->
-        <div class="bg-waris-surface rounded-2xl p-7 sm:p-10 border border-waris-border shadow-2xs">
+        <div class="bg-waris-surface rounded-2xl p-5 sm:p-7 lg:p-10 border border-waris-border shadow-2xs">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
                 
                 <!-- Kolom Kiri: Headline & Pencarian -->
@@ -236,7 +236,7 @@
 
         <!-- 3. Section Kategori Barang Kuliah -->
         <div class="space-y-3">
-            <div class="flex items-center justify-between">
+            <div class="flex flex-wrap items-center justify-between gap-2">
                 <h3 class="text-xs font-bold uppercase tracking-wider text-waris-subtle flex items-center space-x-1.5">
                     <x-icon name="folder" class="w-4 h-4 text-waris-faint" />
                     <span>Kategori Barang Kuliah</span>
@@ -247,7 +247,7 @@
                 </a>
             </div>
             
-            <div class="flex items-center space-x-2 overflow-x-auto pb-2 scrollbar-none text-xs">
+            <div class="flex flex-wrap items-center gap-2 text-xs">
                 <a href="{{ route('items.index') }}" 
                    class="px-3.5 py-1.5 rounded-xl bg-waris-primary text-white font-semibold shrink-0">
                     Semua
@@ -263,7 +263,7 @@
 
         <!-- 4. Section Listing Terbaru dari Teman Kampus -->
         <div class="space-y-5">
-            <div class="flex items-center justify-between">
+            <div class="flex flex-wrap items-center justify-between gap-2">
                 <div>
                     <h2 class="text-lg sm:text-xl font-bold text-waris-text tracking-tight">
                         Listing Terbaru dari Teman Kampus
@@ -277,7 +277,7 @@
             </div>
 
             <!-- Grid Kartu Barang -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-5">
                 @forelse ($recentItems as $item)
                     <x-item-card :item="$item" />
                 @empty
@@ -297,9 +297,9 @@
         </div>
 
         <!-- 5. Bottom Banner CTA -->
-        <div class="bg-waris-primary-hover rounded-2xl p-7 sm:p-8 text-white flex flex-col sm:flex-row items-center justify-between gap-6">
-            <div class="flex items-center space-x-4">
-                <div class="w-12 h-12 rounded-xl bg-white/10 flex items-center justify-center shrink-0 border border-white/20">
+        <div class="bg-waris-primary-hover rounded-2xl p-5 sm:p-8 text-white flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5 sm:gap-6">
+            <div class="flex items-start sm:items-center space-x-3.5 sm:space-x-4">
+                <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-white/10 flex items-center justify-center shrink-0 border border-white/20">
                     <x-icon name="package" class="w-6 h-6 text-waris-primary-border" />
                 </div>
                 <div class="space-y-1">
@@ -310,7 +310,7 @@
                 </div>
             </div>
             <a href="{{ route('items.create') }}" 
-               class="px-5 py-3 bg-waris-accent hover:bg-waris-accent-hover active:bg-waris-accent-active text-white font-bold text-xs sm:text-sm rounded-xl transition-colors shrink-0 flex items-center space-x-2 shadow-xs cursor-pointer">
+               class="w-full sm:w-auto justify-center px-5 py-3 bg-waris-accent hover:bg-waris-accent-hover active:bg-waris-accent-active text-white font-bold text-xs sm:text-sm rounded-xl transition-colors shrink-0 flex items-center space-x-2 shadow-xs cursor-pointer">
                 <x-icon name="plus" class="w-4 h-4 text-white" />
                 <span>Pasang Barang Sekarang</span>
             </a>

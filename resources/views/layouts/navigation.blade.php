@@ -1,11 +1,11 @@
 <nav x-data="{ open: false }" @keydown.escape.window="open = false" class="bg-waris-surface border-b border-waris-border sticky top-0 z-50">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex justify-between items-center h-20">
+        <div class="flex justify-between items-center h-16 lg:h-20">
             
             <!-- 1. Sisi Kiri: Brand Logo & Menu Navigasi Utama -->
-            <div class="flex items-center space-x-8">
+            <div class="flex items-center lg:space-x-4 xl:space-x-8">
                 <!-- Brand Logo -->
-                <a href="{{ route('dashboard') }}" class="flex items-center space-x-2.5 group focus:outline-none">
+                <a href="{{ route('dashboard') }}" class="flex items-center space-x-2.5 shrink-0 group focus:outline-none">
                     <img src="{{ asset('images/logo-symbol.svg') }}" alt="waris.in" class="w-8 h-8 object-contain group-hover:scale-105 transition-transform duration-200">
                     <span class="text-xl font-bold tracking-tight text-waris-text">
                         waris<span class="text-waris-primary">.in</span>
@@ -13,23 +13,23 @@
                 </a>
 
                 <!-- Menu Navigasi Desktop -->
-                <div class="hidden md:flex items-center space-x-1.5 text-sm font-medium">
+                <div class="hidden lg:flex items-center space-x-1 xl:space-x-1.5 text-xs xl:text-sm font-medium whitespace-nowrap">
                     <!-- Beranda -->
                     <a href="{{ route('dashboard') }}" 
-                       class="px-3.5 py-2 rounded-xl transition-all duration-150 {{ request()->routeIs('dashboard') ? 'bg-waris-primary-soft text-waris-primary font-bold' : 'text-waris-muted hover:text-waris-primary hover:bg-waris-surface-hover' }}">
+                       class="px-2.5 xl:px-3.5 py-2 rounded-xl transition-all duration-150 {{ request()->routeIs('dashboard') ? 'bg-waris-primary-soft text-waris-primary font-bold' : 'text-waris-muted hover:text-waris-primary hover:bg-waris-surface-hover' }}">
                         Beranda
                     </a>
 
                     <!-- Jelajahi Katalog -->
                     <a href="{{ route('items.index') }}" 
-                       class="px-3.5 py-2 rounded-xl transition-all duration-150 {{ request()->routeIs('items.index') ? 'bg-waris-primary-soft text-waris-primary font-bold' : 'text-waris-muted hover:text-waris-primary hover:bg-waris-surface-hover' }}">
+                       class="px-2.5 xl:px-3.5 py-2 rounded-xl transition-all duration-150 {{ request()->routeIs('items.index') ? 'bg-waris-primary-soft text-waris-primary font-bold' : 'text-waris-muted hover:text-waris-primary hover:bg-waris-surface-hover' }}">
                         Jelajahi Katalog
                     </a>
 
                     @auth
                         <!-- Barang Saya -->
                         <a href="{{ route('items.my') }}" 
-                           class="px-3.5 py-2 rounded-xl transition-all duration-150 {{ request()->routeIs('items.my*') ? 'bg-waris-primary-soft text-waris-primary font-bold' : 'text-waris-muted hover:text-waris-primary hover:bg-waris-surface-hover' }}">
+                           class="px-2.5 xl:px-3.5 py-2 rounded-xl transition-all duration-150 {{ request()->routeIs('items.my*') ? 'bg-waris-primary-soft text-waris-primary font-bold' : 'text-waris-muted hover:text-waris-primary hover:bg-waris-surface-hover' }}">
                             Barang Saya
                         </a>
 
@@ -38,7 +38,7 @@
                             $unreadIncomingCount = \App\Models\Claim::whereHas('item', fn($q) => $q->where('user_id', auth()->id()))->where('status', 'pending')->count();
                         @endphp
                         <a href="{{ route('claims.incoming') }}" 
-                           class="relative px-3.5 py-2 rounded-xl transition-all duration-150 flex items-center space-x-1.5 {{ request()->routeIs('claims.incoming*') ? 'bg-waris-primary-soft text-waris-primary font-bold' : 'text-waris-muted hover:text-waris-primary hover:bg-waris-surface-hover' }}">
+                           class="relative px-2.5 xl:px-3.5 py-2 rounded-xl transition-all duration-150 flex items-center space-x-1.5 {{ request()->routeIs('claims.incoming*') ? 'bg-waris-primary-soft text-waris-primary font-bold' : 'text-waris-muted hover:text-waris-primary hover:bg-waris-surface-hover' }}">
                             <span>Pengajuan Masuk</span>
                             @if ($unreadIncomingCount > 0)
                                 <span class="inline-flex items-center justify-center px-1.5 py-0.5 text-[10px] font-bold leading-none text-white bg-waris-accent rounded-full">
@@ -49,20 +49,20 @@
 
                         <!-- Pengajuan Saya -->
                         <a href="{{ route('claims.my') }}" 
-                           class="px-3.5 py-2 rounded-xl transition-all duration-150 {{ request()->routeIs('claims.my*') ? 'bg-waris-primary-soft text-waris-primary font-bold' : 'text-waris-muted hover:text-waris-primary hover:bg-waris-surface-hover' }}">
+                           class="px-2.5 xl:px-3.5 py-2 rounded-xl transition-all duration-150 {{ request()->routeIs('claims.my*') ? 'bg-waris-primary-soft text-waris-primary font-bold' : 'text-waris-muted hover:text-waris-primary hover:bg-waris-surface-hover' }}">
                             Pengajuan Saya
                         </a>
 
                         <!-- Pasang Barang (Warm Amber Accent CTA) -->
                         <a href="{{ route('items.create') }}" 
-                           class="inline-flex items-center space-x-1.5 px-3.5 py-2 rounded-xl transition-all duration-150 font-semibold text-xs {{ request()->routeIs('items.create') ? 'bg-waris-accent-hover text-white shadow-xs' : 'bg-waris-accent hover:bg-waris-accent-hover active:bg-waris-accent-active text-white shadow-2xs' }}">
+                           class="inline-flex items-center space-x-1.5 px-3 xl:px-3.5 py-2 rounded-xl transition-all duration-150 font-semibold text-xs {{ request()->routeIs('items.create') ? 'bg-waris-accent-hover text-white shadow-xs' : 'bg-waris-accent hover:bg-waris-accent-hover active:bg-waris-accent-active text-white shadow-2xs' }}">
                             <x-icon name="plus" class="w-4 h-4" />
                             <span>Pasang Barang</span>
                         </a>
 
                         @if (Auth::user()->isAdmin())
                             <a href="{{ route('admin.dashboard') }}" 
-                               class="inline-flex items-center space-x-1.5 px-3 py-2 rounded-xl text-xs font-bold transition-all duration-150 {{ request()->routeIs('admin*') ? 'bg-waris-accent-soft text-waris-accent-text border border-waris-accent-border shadow-2xs' : 'bg-waris-surface-muted text-waris-text-secondary hover:bg-waris-border border border-waris-border' }}">
+                               class="inline-flex items-center space-x-1.5 px-2.5 xl:px-3 py-2 rounded-xl text-xs font-bold transition-all duration-150 {{ request()->routeIs('admin*') ? 'bg-waris-accent-soft text-waris-accent-text border border-waris-accent-border shadow-2xs' : 'bg-waris-surface-muted text-waris-text-secondary hover:bg-waris-border border border-waris-border' }}">
                                 <x-icon name="shield" class="w-3.5 h-3.5 text-waris-accent" />
                                 <span>Portal Admin</span>
                             </a>
@@ -72,7 +72,7 @@
             </div>
 
             <!-- 2. Sisi Kanan: Akun Mahasiswa / Tombol Masuk Desktop -->
-            <div class="hidden md:flex items-center space-x-3">
+            <div class="hidden lg:flex items-center space-x-3 shrink-0">
                 @auth
                     <!-- Pill Profile Dropdown (Hover & Click Friendly) -->
                     <div class="relative group" 
@@ -213,11 +213,18 @@
             </div>
 
             <!-- 3. Tombol Hamburger Menu (Mobile & Tablet) -->
-            <div class="flex items-center md:hidden">
+            <div class="flex items-center space-x-2 lg:hidden">
+                @auth
+                    <a href="{{ route('items.create') }}"
+                       class="inline-flex items-center space-x-1 px-3 py-1.5 rounded-xl bg-waris-accent hover:bg-waris-accent-hover text-white font-bold text-xs shadow-2xs">
+                        <x-icon name="plus" class="w-3.5 h-3.5" />
+                        <span>Pasang</span>
+                    </a>
+                @endauth
                 <button type="button"
                         @click="open = !open" 
                         aria-label="Buka Menu Navigasi"
-                        class="p-2.5 rounded-xl text-waris-text-secondary hover:text-waris-primary hover:bg-waris-primary-soft transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-waris-primary cursor-pointer">
+                        class="p-2 rounded-xl text-waris-text-secondary hover:text-waris-primary hover:bg-waris-primary-soft transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-waris-primary cursor-pointer">
                     <svg class="h-6 w-6" stroke="currentColor" fill="none" viewBox="0 0 24 24">
                         <path :class="{'hidden': open, 'inline-flex': !open }" class="inline-flex" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 6h16M4 12h16M4 18h16" />
                         <path :class="{'hidden': !open, 'inline-flex': open }" class="hidden" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12" />
@@ -230,13 +237,14 @@
     <!-- Mobile Drawer Menu -->
     <div id="mobileDrawerMenu"
          x-show="open" 
+         x-cloak
          x-transition:enter="transition ease-out duration-200"
          x-transition:enter-start="opacity-0 -translate-y-2"
          x-transition:enter-end="opacity-100 translate-y-0"
          x-transition:leave="transition ease-in duration-150"
          x-transition:leave-start="opacity-100 translate-y-0"
          x-transition:leave-end="opacity-0 -translate-y-2"
-         class="md:hidden border-t border-waris-border bg-waris-surface px-4 pt-3 pb-6 space-y-2 shadow-lg">
+         class="lg:hidden border-t border-waris-border bg-waris-surface px-4 pt-3 pb-6 space-y-2 shadow-lg">
         
         <div class="space-y-1 text-sm font-medium">
             <a href="{{ route('dashboard') }}" 
@@ -257,9 +265,16 @@
                     <span>Pasang Barang Baru</span>
                 </a>
                 <a href="{{ route('claims.incoming') }}" 
-                   class="flex items-center space-x-2.5 px-3.5 py-3 rounded-xl text-waris-text-secondary hover:bg-waris-surface-hover transition-colors">
-                    <x-icon name="inbox" class="w-4 h-4 text-waris-primary-muted" />
-                    <span>Pengajuan Masuk</span>
+                   class="flex items-center justify-between px-3.5 py-3 rounded-xl text-waris-text-secondary hover:bg-waris-surface-hover transition-colors">
+                    <span class="flex items-center space-x-2.5">
+                        <x-icon name="inbox" class="w-4 h-4 text-waris-primary-muted" />
+                        <span>Pengajuan Masuk</span>
+                    </span>
+                    @if (isset($unreadIncomingCount) && $unreadIncomingCount > 0)
+                        <span class="inline-flex items-center justify-center px-2 py-0.5 text-[10px] font-bold leading-none text-white bg-waris-accent rounded-full">
+                            {{ $unreadIncomingCount }}
+                        </span>
+                    @endif
                 </a>
                 <a href="{{ route('items.my') }}" 
                    class="flex items-center space-x-2.5 px-3.5 py-3 rounded-xl text-waris-text-secondary hover:bg-waris-surface-hover transition-colors">

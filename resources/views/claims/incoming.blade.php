@@ -25,14 +25,14 @@
                 </p>
             </div>
 
-            <div class="flex items-center space-x-2.5">
+            <div class="flex flex-wrap items-center gap-2.5 w-full md:w-auto">
                 <a href="{{ route('items.my') }}" 
-                   class="inline-flex items-center space-x-1.5 px-4 py-2.5 bg-waris-surface border border-waris-border hover:border-waris-primary-border text-waris-text-secondary hover:text-waris-primary rounded-xl text-xs font-bold transition-colors shadow-2xs">
+                   class="flex-1 sm:flex-none justify-center inline-flex items-center space-x-1.5 px-4 py-2.5 bg-waris-surface border border-waris-border hover:border-waris-primary-border text-waris-text-secondary hover:text-waris-primary rounded-xl text-xs font-bold transition-colors shadow-2xs">
                     <x-icon name="package" class="w-4 h-4 text-waris-primary-muted" />
                     <span>Barang Saya</span>
                 </a>
                 <a href="{{ route('items.create') }}" 
-                   class="inline-flex items-center space-x-1.5 px-4 py-2.5 bg-waris-accent hover:bg-waris-accent-hover text-white rounded-xl text-xs font-bold transition-colors shadow-2xs">
+                   class="flex-1 sm:flex-none justify-center inline-flex items-center space-x-1.5 px-4 py-2.5 bg-waris-accent hover:bg-waris-accent-hover text-white rounded-xl text-xs font-bold transition-colors shadow-2xs">
                     <x-icon name="plus" class="w-4 h-4" />
                     <span>Pasang Barang Baru</span>
                 </a>
@@ -43,7 +43,7 @@
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             
             <!-- Tab Status -->
-            <div class="flex items-center space-x-2 overflow-x-auto pb-1 sm:pb-0 scrollbar-none text-xs font-bold">
+            <div class="flex flex-wrap items-center gap-2 text-xs font-bold">
                 <a href="{{ route('claims.incoming', array_merge(request()->except('status', 'page'), ['status' => ''])) }}" 
                    class="px-3.5 py-2 rounded-xl transition-all {{ !request()->filled('status') ? 'bg-waris-primary text-white shadow-2xs' : 'bg-waris-surface border border-waris-border text-waris-muted hover:text-waris-primary' }}">
                     Semua ({{ $totalCount }})
@@ -88,19 +88,19 @@
         @if ($claims->count() > 0)
             <div class="space-y-4">
                 @foreach ($claims as $claim)
-                    <div class="bg-waris-surface rounded-3xl border border-waris-border shadow-2xs p-5 sm:p-6 transition-all hover:border-waris-border-strong">
-                        <div class="flex flex-col lg:flex-row lg:items-start justify-between gap-6">
+                    <div class="bg-waris-surface rounded-3xl border border-waris-border shadow-2xs p-4 sm:p-6 transition-all hover:border-waris-border-strong">
+                        <div class="flex flex-col lg:flex-row lg:items-start justify-between gap-5 sm:gap-6">
                             
                             <!-- Kolom Kiri -->
-                            <div class="space-y-4 flex-1">
+                            <div class="space-y-4 flex-1 min-w-0">
                                 
-                                <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-waris-surface-muted">
-                                    <div class="flex items-center space-x-3">
+                                <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-waris-surface-muted">
+                                    <div class="flex items-center space-x-3 min-w-0">
                                         <img src="{{ $claim->item->primary_image_url }}" 
                                              alt="{{ $claim->item->title }}"
                                              onerror="this.onerror=null; this.src='{{ asset('images/placeholders/default.svg') }}';"
                                              class="w-10 h-10 rounded-xl object-cover border border-waris-border shrink-0">
-                                        <div>
+                                        <div class="min-w-0">
                                             <a href="{{ route('items.show', $claim->item) }}" class="text-xs font-bold text-waris-text hover:text-waris-primary transition-colors line-clamp-1">
                                                 {{ $claim->item->title }}
                                             </a>
@@ -135,14 +135,14 @@
                                 </div>
 
                                 <!-- Info Profil Mahasiswa Pengaju -->
-                                <div class="flex items-center justify-between gap-3 bg-waris-surface-hover p-3.5 rounded-2xl border border-waris-surface-muted">
-                                    <div class="flex items-center space-x-3">
+                                <div class="flex flex-wrap sm:flex-nowrap items-center justify-between gap-3 bg-waris-surface-hover p-3.5 rounded-2xl border border-waris-surface-muted">
+                                    <div class="flex items-center space-x-3 min-w-0">
                                         <img src="{{ $claim->claimant->avatar ?? 'https://ui-avatars.com/api/?name='.urlencode($claim->claimant->name).'&background=065F46&color=ffffff' }}" 
                                              alt="{{ $claim->claimant->name }}" 
                                              class="w-10 h-10 rounded-full object-cover border border-waris-primary/20 shrink-0">
-                                        <div>
+                                        <div class="min-w-0">
                                             <div class="flex items-center space-x-1.5">
-                                                <span class="font-bold text-waris-text text-xs">{{ $claim->claimant->name }}</span>
+                                                <span class="font-bold text-waris-text text-xs truncate">{{ $claim->claimant->name }}</span>
                                                 <x-icon name="user-check" class="w-3.5 h-3.5 text-waris-primary-muted" />
                                             </div>
                                             <span class="text-[11px] text-waris-subtle block">
