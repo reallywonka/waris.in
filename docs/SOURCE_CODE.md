@@ -53,7 +53,7 @@ waris_in/
 │   ├── app.php, auth.php, cache.php, database.php       # Konfigurasi standar Laravel 13
 │   ├── filesystems.php, logging.php, mail.php           # Disk local/public/s3, log & mail
 │   ├── queue.php, services.php, session.php
-│   └── waris.php                                        # Konfigurasi 3 akun admin dari environment (.env)
+│   └── waris.php                                        # Konfigurasi 3 admin & 2 akun testing mahasiswa dari .env
 ├── database/
 │   ├── factories/UserFactory.php                        # Factory user untuk pengujian
 │   ├── migrations/
@@ -67,8 +67,10 @@ waris_in/
 │   │   ├── 2026_11_19_154904_create_reports_table.php
 │   │   └── 2026_11_22_180800_add_study_program_and_semester_to_users_table.php
 │   └── seeders/
+│       ├── Concerns/SeedsConfiguredUsers.php            # Trait helper seeding akun dari config/waris.php
 │       ├── AdminSeeder.php                              # Seeder 3 akun admin aman berbasis .env
-│       └── DatabaseSeeder.php                           # Seeder demo lengkap (memanggil AdminSeeder)
+│       ├── TestUserSeeder.php                           # Seeder 2 akun mahasiswa testing bawaan berbasis .env
+│       └── DatabaseSeeder.php                           # Seeder bersih (AdminSeeder + TestUserSeeder, tanpa dummy)
 ├── docs/                                                # Dokumentasi proyek (PRD, Architecture, Source Code, Deploy)
 ├── public/
 │   ├── images/
@@ -208,8 +210,8 @@ Seluruh rute web otomatis melewati middleware `EnsureNotSuspended` pada grup `we
 * **[`EnsureNotSuspended.php`](../app/Http/Middleware/EnsureNotSuspended.php)**: Jika user yang terautentikasi berstatus `suspended`, langsung logout, invalidate session, regenerate CSRF token, dan redirect ke `/login`.
 * **[`LoginRequest.php`](../app/Http/Requests/Auth/LoginRequest.php)**: Menerima field `email` (email atau NIM), mengecek keberadaan user, mengecek status `suspended`, mengecek password dengan `Hash::check()`, dan mencatat hit rate limiter (`maxAttempts = 5`).
 * **[`ProfileUpdateRequest.php`](../app/Http/Requests/ProfileUpdateRequest.php)**: Validasi `name`, `email` (unique kecuali user sendiri), dan field akademik opsional (`faculty`, `study_program`, `semester`, `batch`, `phone`).
-* **[`config/waris.php`](../config/waris.php) & [`AdminSeeder.php`](../database/seeders/AdminSeeder.php)**: Mendefinisikan 3 admin default (`admin1@waris.in`, `admin2@waris.in`, `admin3@waris.in`) yang passwordnya dibaca dari `.env`. `AdminSeeder` juga menghapus akun legacy `admin@waris.in` berpassword lemah dan memakai fallback password acak 16 karakter jika env admin belum diisi.
-* **[`DatabaseSeeder.php`](../database/seeders/DatabaseSeeder.php)**: Memanggil `AdminSeeder`, lalu mengisi data demo mahasiswa dari berbagai fakultas, 12+ barang perkuliahan dengan ilustrasi SVG/foto, klaim (`pending`, `approved`, `rejected`), barang berstatus `locked`, serta contoh data `Rating` dan `Report`.
+* **[`config/waris.php`](../config/waris.php), [`AdminSeeder.php`](../database/seeders/AdminSeeder.php) & [`TestUserSeeder.php`](../database/seeders/TestUserSeeder.php)**: Mendefinisikan 3 admin bawaan (`admin1@waris.in`..`admin3@waris.in`) dan 2 akun mahasiswa testing bawaan (`user1@waris.in`, `user2@waris.in`) yang passwordnya dibaca dari `.env` melalui trait `SeedsConfiguredUsers`. `AdminSeeder` juga menghapus akun legacy `admin@waris.in` berpassword lemah dan memakai fallback password acak 16 karakter jika env belum diisi.
+* **[`DatabaseSeeder.php`](../database/seeders/DatabaseSeeder.php)**: Memanggil `AdminSeeder` dan `TestUserSeeder` sehingga menghasilkan database bersih tanpa listing barang atau data transaksi dummy.
 
 ---
 

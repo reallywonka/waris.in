@@ -198,4 +198,59 @@ class ItemDetailTest extends TestCase
 
         $this->assertSame('Kamera Terkunci', $item->fresh()->title);
     }
+
+    public function test_catalog_faculty_count_only_counts_active_students_with_items(): void
+    {
+        User::factory()->create([
+            'role' => 'admin',
+            'status' => 'active',
+            'faculty' => 'Direktorat Kemahasiswaan',
+        ]);
+
+        User::factory()->create([
+            'role' => 'mahasiswa',
+            'status' => 'active',
+            'faculty' => 'Farmasi',
+        ]);
+
+        $suspendedOwner = User::factory()->create([
+            'role' => 'mahasiswa',
+            'status' => 'suspended',
+            'faculty' => 'Teknik Mesin',
+        ]);
+
+        Item::create([
+            'user_id' => $suspendedOwner->id,
+            'title' => 'Barang Akun Ditangguhkan',
+            'category' => 'Lainnya',
+            'condition' => 'Bekas Layak Pakai',
+            'description' => 'Tidak boleh terhitung.',
+            'mode' => 'gratis',
+            'contact_info' => '08120000000',
+            'status' => 'available',
+        ]);
+
+        // Belum ada barang dari mahasiswa aktif -> Fakultas = 0
+        $this->get(route('items.index'))->assertViewHas('fakultasCount', 0);
+
+        $activeOwner = User::factory()->create([
+            'role' => 'mahasiswa',
+            'status' => 'active',
+            'faculty' => 'Fasilkom',
+        ]);
+
+        Item::create([
+            'user_id' => $activeOwner->id,
+            'title' => 'Buku Struktur Data',
+            'category' => 'Buku & Modul',
+            'condition' => 'Seperti Baru',
+            'description' => 'Barang aktif dari Fasilkom.',
+            'mode' => 'gratis',
+            'contact_info' => '08121111111',
+            'status' => 'available',
+        ]);
+
+        // Hanya Fasilkom (1) yang punya listing aktif
+        $this->get(route('items.index'))->assertViewHas('fakultasCount', 1);
+    }
 }

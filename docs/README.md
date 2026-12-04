@@ -60,5 +60,5 @@ Sistem memiliki **2 aktor** dengan pemisahan hak akses berbasis kolom `users.rol
 ## Konvensi Pengembangan Repositori
 
 1. **Jangan commit data sensitif maupun artefak build lokal:** File `.env`, `/vendor`, `/node_modules`, `/public/build`, dan `/public/storage` tercantum di `.gitignore`. Pastikan file `.env` produksi dibuat terpisah di server.
-2. **Isolasi Seeder Demo vs Produksi:** Gunakan `php artisan db:seed --class=AdminSeeder --force` untuk environment live agar akun dan barang dummy di `DatabaseSeeder.php` tidak ikut masuk ke database produksi.
+2. **Pilihan Seeder Produksi:** `DatabaseSeeder.php` sudah disiapkan bersih tanpa listing barang dummy (hanya memanggil `AdminSeeder` untuk 3 akun admin + `TestUserSeeder` untuk 2 akun mahasiswa testing). Jika di produksi tidak memerlukan 2 akun testing mahasiswa, jalankan `php artisan db:seed --class=AdminSeeder --force`.
 3. **Verifikasi Sebelum Rilis:** Setiap perubahan logika wajib disertai pengecekan `php artisan test`, `php artisan view:cache && php artisan view:clear`, serta `npm run build`.

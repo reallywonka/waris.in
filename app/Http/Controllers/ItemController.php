@@ -75,7 +75,13 @@ class ItemController extends Controller
         $gratisCount = Item::fromActiveUsers()->where('mode', 'gratis')->count();
         $hargaPasCount = Item::fromActiveUsers()->where('mode', 'harga_pas')->count();
         $barterCount = Item::fromActiveUsers()->where('mode', 'barter')->count();
-        $fakultasCount = User::where('status', 'active')->whereNotNull('faculty')->distinct('faculty')->count('faculty');
+        $fakultasCount = User::where('role', 'mahasiswa')
+            ->where('status', 'active')
+            ->whereNotNull('faculty')
+            ->where('faculty', '!=', '')
+            ->whereHas('items')
+            ->distinct('faculty')
+            ->count('faculty');
 
         $faculties = User::FACULTIES;
 

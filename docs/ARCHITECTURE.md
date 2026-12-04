@@ -184,7 +184,7 @@ erDiagram
 6. **`claims`** (`2026_11_19_154901_create_claims_table.php`)
    * `id`, `item_id` (`foreignId -> items.id`, `cascadeOnDelete`), `claimant_id` (`foreignId -> users.id`, `cascadeOnDelete`), `contact_info` (`string`), `message` (`text`, `nullable`), `offered_item_desc` (`text`, `nullable`), `status` (`enum('pending','approved','rejected')`, default `'pending'`, `index`), `timestamps`.
 7. **`ratings` & `reports`** (`2026_11_19_154903_create_ratings_table.php` & `2026_11_19_154904_create_reports_table.php`)
-   * Skema dan model (`Rating`, `Report`) sudah tersedia lengkap dengan relasi di `User`, `Item`, dan `Claim` serta data awal di `DatabaseSeeder.php` sebagai fondasi fitur pengembangan lanjutan (ulasan pasca-COD & pelaporan listing); belum diekspos pada route publik MVP.
+   * Skema dan model (`Rating`, `Report`) sudah tersedia lengkap dengan relasi di `User`, `Item`, dan `Claim` sebagai fondasi fitur pengembangan lanjutan (ulasan pasca-COD & pelaporan listing); belum diekspos pada route publik MVP.
 
 ---
 
@@ -199,7 +199,7 @@ erDiagram
 | **Proteksi Kepemilikan & Status Barang** | `edit`, `update`, dan `destroy` memverifikasi `$item->user_id === auth()->id()` (403 jika bukan pemilik). Barang berstatus `locked` diblokir dari `edit`/`update`. `approve`/`reject` memverifikasi kepemilikan barang atas klaim terkait. | [`ItemController.php`](../app/Http/Controllers/ItemController.php), [`ClaimController.php`](../app/Http/Controllers/ClaimController.php) |
 | **Pencegahan Duplikasi & Self-Claim** | `ClaimController@store` melarang klaim terhadap barang sendiri, barang non-`available`, dan mencegah lebih dari 1 pengajuan dari `claimant_id` yang sama pada 1 item. | [`ClaimController.php`](../app/Http/Controllers/ClaimController.php) |
 | **Sanitasi Input Mode Transaksi** | Jika `mode !== 'harga_pas'`, nilai `price` dipaksa `null`. Jika `mode !== 'barter'`, nilai `barter_request` dan `offered_item_desc` dipaksa `null`. | [`ItemController.php`](../app/Http/Controllers/ItemController.php), [`ClaimController.php`](../app/Http/Controllers/ClaimController.php) |
-| **Manajemen Kredensial Admin Tanpa Hardcode** | Password admin tidak disimpan di git; `config/waris.php` membaca `ADMIN_1_*` s.d. `ADMIN_3_*` dari `.env`. Jika kosong/masih `'password'`, `AdminSeeder` menghasilkan password acak 16 karakter dengan `Str::password()`. | [`config/waris.php`](../config/waris.php), [`AdminSeeder.php`](../database/seeders/AdminSeeder.php) |
+| **Manajemen Kredensial Akun Bawaan Tanpa Hardcode** | Password admin & akun testing tidak disimpan di git; `config/waris.php` membaca `ADMIN_1_*`..`ADMIN_3_*` dan `TEST_USER_1_*`..`TEST_USER_2_*` dari `.env`. Jika kosong/masih `'password'`, seeder memakai fallback `Str::password(16)`. | [`config/waris.php`](../config/waris.php), [`AdminSeeder.php`](../database/seeders/AdminSeeder.php), [`TestUserSeeder.php`](../database/seeders/TestUserSeeder.php) |
 | **Pembersihan File Storage & XSS Escaping** | Menghapus atau mengganti foto barang dan menghapus akun (`ProfileController@destroy`) memanggil `Item::deleteStoredImages()` agar tidak meninggalkan file yatim di disk `public`. Data PHP ke Alpine di `create`/`edit` diserialisasi aman memakai `@js(...)`. | [`Item.php`](../app/Models/Item.php), [`ProfileController.php`](../app/Http/Controllers/ProfileController.php), [`edit.blade.php`](../resources/views/items/edit.blade.php) |
 
 ---

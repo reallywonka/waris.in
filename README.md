@@ -28,7 +28,7 @@ Platform web berbasis **Laravel 13**, **Tailwind CSS**, **Alpine.js**, dan **MyS
 * Registrasi khusus mahasiswa (NIM, Fakultas, Program Studi, Semester, Email pribadi) dan login fleksibel menggunakan **Email atau NIM**.
 * Middleware `EnsureNotSuspended` otomatis mengeluarkan dan memblokir akun berstatus `suspended`, serta `Item::scopeFromActiveUsers()` menyembunyikan barang milik akun yang ditangguhkan dari Beranda dan Katalog.
 * Portal Admin (`/admin`) dengan middleware `EnsureAdmin` untuk memantau statistik, menghapus paksa listing pelanggar, serta menangguhkan/mengaktifkan akun mahasiswa.
-* Manajemen 3 akun admin melalui `config/waris.php`, `.env`, dan `AdminSeeder`.
+* Manajemen 3 akun admin dan 2 akun mahasiswa testing bawaan melalui `config/waris.php`, `.env`, `AdminSeeder`, dan `TestUserSeeder`.
 
 ---
 
@@ -76,14 +76,14 @@ Platform web berbasis **Laravel 13**, **Tailwind CSS**, **Alpine.js**, dan **MyS
    Sesuaikan konfigurasi penting di `.env`:
    * Database MySQL (`DB_CONNECTION=mysql`, `DB_DATABASE=waris_in`, `DB_USERNAME=root`, `DB_PASSWORD=...`)
    * Lokalisasi (`APP_NAME="waris.in"`, `APP_LOCALE=id`, `APP_FAKER_LOCALE=id_ID`, `APP_URL=http://localhost:8000`)
-   * Kredensial 3 akun admin (`ADMIN_1_EMAIL` / `ADMIN_1_PASSWORD` s.d. `ADMIN_3_EMAIL` / `ADMIN_3_PASSWORD`)
+   * Kredensial 3 akun admin (`ADMIN_1_EMAIL` / `ADMIN_1_PASSWORD` s.d. `ADMIN_3_EMAIL` / `ADMIN_3_PASSWORD`) dan 2 akun mahasiswa testing (`TEST_USER_1_EMAIL` / `TEST_USER_1_PASSWORD`, `TEST_USER_2_EMAIL` / `TEST_USER_2_PASSWORD`)
 
 4. **Jalankan migrasi, seeder, dan storage link**
-   * Untuk lingkungan **pengembangan / demo lokal** (berisi 3 akun admin + akun mahasiswa & barang contoh):
+   * Untuk menyiapkan database **bersih tanpa barang dummy** berisi **3 akun admin + 2 akun mahasiswa testing bawaan**:
      ```bash
      php artisan migrate:fresh --seed
      ```
-   * Untuk lingkungan **bersih / produksi** (hanya membuat 3 akun admin dari `.env` tanpa data dummy):
+   * Untuk lingkungan **produksi hanya dengan 3 akun admin** (tanpa 2 akun testing mahasiswa):
      ```bash
      php artisan migrate --force
      php artisan db:seed --class=AdminSeeder --force
@@ -133,11 +133,11 @@ waris_in/
 │   ├── Providers/               # AppServiceProvider
 │   └── View/Components/         # AppLayout, GuestLayout
 ├── bootstrap/                   # Konfigurasi middleware & provider Laravel 13 (app.php, providers.php)
-├── config/                      # Konfigurasi Laravel + waris.php (konfigurasi 3 admin)
+├── config/                      # Konfigurasi Laravel + waris.php (konfigurasi admin & akun testing)
 ├── database/
 │   ├── factories/               # UserFactory
 │   ├── migrations/              # 9 file migrasi skema basis data
-│   └── seeders/                 # AdminSeeder & DatabaseSeeder
+│   └── seeders/                 # AdminSeeder, TestUserSeeder & DatabaseSeeder
 ├── docs/                        # Dokumentasi lengkap proyek (arsitektur, source code, deployment, PRD, sprint)
 ├── public/                      # Entrypoint publik, manifest PWA, logo & ilustrasi SVG, symlink storage
 ├── resources/
