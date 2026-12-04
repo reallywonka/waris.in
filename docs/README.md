@@ -15,7 +15,7 @@ Dokumen di dalam direktori `docs/` dibagi menjadi dua kelompok utama: **Dokument
 | **Project README (Root)** | Ringkasan produk, tech stack, prasyarat sistem, instalasi lokal cepat, dan perintah pengujian. | [`../README.md`](../README.md) |
 | **Arsitektur & Desain Sistem** | Arsitektur aplikasi MVC + SSR Blade/Alpine, diagram alur transaksi & ERD database, rincian seluruh tabel migrasi, engine *Atomic Auto-Lock*, desain keamanan/isolasi data, serta sistem token CSS `--waris-*`. | [`./ARCHITECTURE.md`](./ARCHITECTURE.md) |
 | **Referensi Source Code & Struktur Proyek** | Pohon direktori lengkap seluruh kode, daftar lengkap route (`web.php` & `auth.php`), spesifikasi method pada setiap Controller, Model, Middleware, Form Request, Seeder, Blade Views/Components, dan Test Suite. | [`./SOURCE_CODE.md`](./SOURCE_CODE.md) |
-| **Konfigurasi, Environment & Deployment AWS EC2** | Penjelasan seluruh variabel `.env`, pengelolaan 3 akun admin via `AdminSeeder`, persiapan server produksi, dan langkah demi langkah deploy ke **AWS EC2 Free Tier** (Ubuntu 24.04 + Nginx + PHP 8.3/8.4-FPM + MySQL 8 + SSL). | [`./DEPLOYMENT.md`](./DEPLOYMENT.md) |
+| **Konfigurasi, Environment & Deployment AWS EC2** | Panduan PDF lengkap (siap cetak) berisi referensi `.env`, `AdminSeeder`, dan langkah deploy step-by-step ke **AWS EC2 Free Tier** (Ubuntu 24.04 + Nginx + PHP 8.3-FPM + MySQL 8 + Domain & SSL). | [`./DEPLOYMENT.pdf`](./DEPLOYMENT.pdf) |
 
 ### 2. Dokumen Perencanaan Awal (Arsip Pengembangan)
 
