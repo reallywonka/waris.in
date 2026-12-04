@@ -1,0 +1,15 @@
+[Unit]
+Description=waris.in Background Queue Worker
+After=network.target
+
+[Service]
+# Ubuntu: User=ubuntu, Group=www-data
+# Amazon Linux: User=ec2-user, Group=nginx
+User=ubuntu
+Group=www-data
+Restart=always
+ExecStart=/usr/bin/php /var/www/waris.in/artisan queue:work --sleep=3 --tries=3 --max-time=3600
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

@@ -123,4 +123,16 @@ return [
         'store' => env('APP_MAINTENANCE_STORE', 'database'),
     ],
 
+    /*
+    |--------------------------------------------------------------------------
+    | Deploy Webhook Secret
+    |--------------------------------------------------------------------------
+    |
+    | Token rahasia untuk memvalidasi signature HMAC-SHA256 dari GitHub Webhook.
+    | Set nilai ini di file .env dengan key DEPLOY_WEBHOOK_SECRET.
+    |
+    */
+
+    'deploy_webhook_secret' => env('DEPLOY_WEBHOOK_SECRET'),
+
 ];
